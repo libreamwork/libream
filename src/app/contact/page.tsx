@@ -10,11 +10,11 @@ import {
   Layers,
   Mail,
   MapPin,
+  Phone,
   ShieldCheck,
 } from "lucide-react";
 import {
   CONTACT_CONTENT,
-  HOME_CONTENT,
   SERVICES_CONTENT,
   SITE_META,
 } from "@/data/libream";
@@ -47,7 +47,6 @@ function ContactBriefInner() {
     const svc = searchParams.get("service");
     const tl = searchParams.get("timeline");
     const feats = searchParams.get("features");
-    const scenarioId = searchParams.get("scenario");
 
     if (svc && SERVICES_CONTENT.items.some((item) => item.title === svc)) {
       setSelectedService(svc);
@@ -57,55 +56,38 @@ function ContactBriefInner() {
       setSelectedTimeline(tl);
     }
 
-    if (scenarioId) {
-      const matched = HOME_CONTENT.scenarios.find((s) => s.id === scenarioId);
-      if (matched) {
-        setSelectedService(matched.recommendedService);
-        setSelectedTimeline(matched.recommendedTimeline);
-        setPrefilledBadge(`Scenario: ${matched.pillLabel}`);
-        setDetails((prev) =>
-          prev.trim()
-            ? prev
-            : `Goal: ${matched.title}\nPreferred Track: ${matched.recommendedService}\n\nKey requirements & context: `
-        );
-        return;
-      }
-    }
-
     if (feats) {
-      setPrefilledBadge(`Estimator Modules: ${feats}`);
+      setPrefilledBadge(`Selected items: ${feats}`);
       setDetails((prev) =>
         prev.trim()
           ? prev
-          : `Scope Estimator Selection:\nModules: ${feats}\nTarget Timeline: ${
+          : `Selected from Services Estimator:\nItems: ${feats}\nPreferred timeline: ${
               tl || "1–2 Months"
-            }\n\nAdditional product context: `
+            }\n\nExtra details about our business: `
       );
     }
   }, [searchParams]);
 
   const liveSummary = useMemo(() => {
     const engagementModel =
-      selectedTimeline === "Ongoing"
-        ? "Dedicated Monthly Product Squad"
-        : selectedTimeline === "2–4 Weeks"
-        ? "Focused Rapid Delivery Sprint"
-        : "Milestone-Based Production Build";
+      selectedTimeline === "Ongoing Monthly"
+        ? "Ongoing Monthly Partner Plan"
+        : selectedTimeline === "As Soon As Possible"
+        ? "Fast-Start Focused Project"
+        : "Step-by-Step Milestone Plan";
 
-    const sprintCadence =
-      selectedTimeline === "2–4 Weeks"
-        ? "Weekly live staging releases"
-        : selectedTimeline === "Ongoing"
-        ? "Continuous weekly release train"
-        : "Bi-weekly demos + staging CI/CD";
+    const updateRhythm =
+      selectedTimeline === "Ongoing Monthly"
+        ? "Weekly updates + clear monthly ROI report"
+        : "Weekly working links you can test on your phone";
 
-    return { engagementModel, sprintCadence };
+    return { engagementModel, updateRhythm };
   }, [selectedTimeline]);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !details.trim()) {
-      setError("Please fill in your name, work email, and project details.");
+      setError("Please fill in your name, email address, and project details.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -113,8 +95,7 @@ function ContactBriefInner() {
       return;
     }
     setError("");
-    const code = `LIB-SCP-${Math.floor(1000 + Math.random() * 9000)}`;
-    setSubmittedRef(code);
+    setSubmittedRef(`LIB-REQ-${Math.floor(1000 + Math.random() * 9000)}`);
   }
 
   const inputBase =
@@ -131,15 +112,12 @@ function ContactBriefInner() {
       <section className="bg-[#F8FAFC]/65 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12">
-            {/* Left: Interactive One-Tap Scoping Builder */}
+            {/* Left: Interactive Project & Growth Form */}
             <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-[0_24px_60px_-30px_rgba(11,17,32,0.14)] sm:p-8 lg:col-span-8 lg:p-10">
               {prefilledBadge && !submittedRef && (
                 <div className="mb-6 flex items-center gap-2.5 rounded-xl border border-cyan-500/25 bg-cyan-50/50 px-4 py-3 text-xs font-medium text-[#0B1120]">
                   <span className="h-2 w-2 shrink-0 rounded-full libream-gradient" />
-                  <span>
-                    Pre-configured automatically —{" "}
-                    <strong>{prefilledBadge}</strong>
-                  </span>
+                  <span>{prefilledBadge}</span>
                 </div>
               )}
 
@@ -153,17 +131,17 @@ function ContactBriefInner() {
                     <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#06B6D4]" />
                     <div>
                       <p className="font-mono text-xs font-bold text-[#2563EB]">
-                        BRIEF REFERENCE: {submittedRef}
+                        REFERENCE: {submittedRef}
                       </p>
                       <h2 className="mt-1 font-heading text-2xl font-bold text-[#0B1120]">
-                        Technical scoping brief logged
+                        We received your project request
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-[#475569]">
                         Thank you,{" "}
                         <strong className="font-semibold text-[#0B1120]">
                           {name}
                         </strong>
-                        {company ? ` (${company})` : ""}. We received your brief
+                        {company ? ` (${company})` : ""}. We logged your request
                         for{" "}
                         <strong className="font-semibold text-[#0B1120]">
                           {selectedService}
@@ -173,7 +151,7 @@ function ContactBriefInner() {
                         <strong className="font-semibold text-[#0B1120]">
                           {email}
                         </strong>{" "}
-                        within 24 hours with next steps.
+                        within 24 hours.
                       </p>
                       <button
                         type="button"
@@ -186,7 +164,7 @@ function ContactBriefInner() {
                         }}
                         className="mt-5 cursor-pointer text-xs font-semibold text-[#2563EB] hover:underline"
                       >
-                        Configure another build brief
+                        Send another enquiry
                       </button>
                     </div>
                   </div>
@@ -197,10 +175,10 @@ function ContactBriefInner() {
                   noValidate
                   className="space-y-7"
                 >
-                  {/* Step 01: Service Track */}
+                  {/* Step 01: Choose Service (All 10) */}
                   <div>
-                    <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#475569]">
-                      01 / Select Engineering Track
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-[#475569]">
+                      1. What Do You Need Help With?
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {SERVICES_CONTENT.items.map((svc) => {
@@ -217,17 +195,17 @@ function ContactBriefInner() {
                                 : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#CBD5E1] hover:text-[#0B1120]"
                             }`}
                           >
-                            {svc.number} · {svc.title}
+                            {svc.title}
                           </button>
                         );
                       })}
                     </div>
                   </div>
 
-                  {/* Step 02: Delivery Timeline */}
+                  {/* Step 02: Timeline */}
                   <div>
-                    <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#475569]">
-                      02 / Target Delivery Window
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-[#475569]">
+                      2. Preferred Timeline
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {CONTACT_CONTENT.timelines.map((tl) => {
@@ -251,10 +229,10 @@ function ContactBriefInner() {
                     </div>
                   </div>
 
-                  {/* Step 03: Budget Allocation */}
+                  {/* Step 03: Budget */}
                   <div>
-                    <p className="mb-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#475569]">
-                      03 / Estimated Budget Range
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-[#475569]">
+                      3. Estimated Budget
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {CONTACT_CONTENT.budgets.map((budget) => {
@@ -278,10 +256,10 @@ function ContactBriefInner() {
                     </div>
                   </div>
 
-                  {/* Step 04: Stakeholder Details */}
+                  {/* Step 04: Contact Details */}
                   <div className="border-t border-[#E2E8F0] pt-6">
-                    <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#475569]">
-                      04 / Stakeholder &amp; Technical Context
+                    <p className="mb-4 text-xs font-bold uppercase tracking-[0.08em] text-[#475569]">
+                      4. Your Contact Details
                     </p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
@@ -307,7 +285,7 @@ function ContactBriefInner() {
                           htmlFor="contact-email"
                           className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
                         >
-                          Work Email *
+                          Email Address *
                         </label>
                         <input
                           id="contact-email"
@@ -326,14 +304,14 @@ function ContactBriefInner() {
                         htmlFor="contact-company"
                         className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
                       >
-                        Company / Organization (Optional)
+                        Business or Company Name (Optional)
                       </label>
                       <input
                         id="contact-company"
                         type="text"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
-                        placeholder="Company or venture name"
+                        placeholder="Your business name"
                         className={inputBase}
                       />
                     </div>
@@ -343,7 +321,7 @@ function ContactBriefInner() {
                         htmlFor="contact-details"
                         className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
                       >
-                        Architecture Goals &amp; Project Details *
+                        Tell Us About Your Project or Goal *
                       </label>
                       <textarea
                         id="contact-details"
@@ -351,7 +329,7 @@ function ContactBriefInner() {
                         required
                         value={details}
                         onChange={(e) => setDetails(e.target.value)}
-                        placeholder="Outline your core users, key integrations (payments, CRMs, AI), and target launch milestones."
+                        placeholder="Share what you want to build or grow, your current website (if any), and your target launch date."
                         className={inputBase}
                       />
                     </div>
@@ -369,32 +347,31 @@ function ContactBriefInner() {
                     whileTap={{ scale: 0.97 }}
                     className="group inline-flex cursor-pointer items-center gap-2 rounded-xl libream-gradient px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(37,99,235,0.62)]"
                   >
-                    <span>Request Technical Proposal</span>
+                    <span>Send Project Enquiry</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </motion.button>
                 </form>
               )}
             </div>
 
-            {/* Right: Live Dynamic Scoping Summary + Direct Studio Info */}
+            {/* Right: Live Plan Summary + Direct Contact */}
             <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
-              {/* Live Scoping Blueprint Preview */}
               <div className="rounded-3xl border border-cyan-500/30 bg-white p-6 shadow-[0_20px_50px_-28px_rgba(37,99,235,0.22)]">
                 <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
-                  <span className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                     <Layers className="h-3.5 w-3.5 text-[#06B6D4]" />
-                    Live Scope Preview
+                    Your Selected Plan
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-cyan-50 px-2.5 py-0.5 text-[10px] font-bold text-[#0B1120]">
                     <ShieldCheck className="h-3 w-3 text-[#06B6D4]" />
-                    24h SLA
+                    24h Reply
                   </span>
                 </div>
 
                 <dl className="mt-4 space-y-3 text-xs">
                   <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5">
                     <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
-                      Selected Track
+                      Primary Service
                     </dt>
                     <dd className="mt-0.5 font-heading text-sm font-bold text-[#0B1120]">
                       {selectedService}
@@ -404,7 +381,7 @@ function ContactBriefInner() {
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5">
                       <dt className="text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
-                        Window
+                        Timeline
                       </dt>
                       <dd className="mt-0.5 font-semibold text-[#0B1120]">
                         {selectedTimeline}
@@ -422,28 +399,26 @@ function ContactBriefInner() {
 
                   <div className="rounded-xl border border-blue-100 bg-blue-50/45 px-3.5 py-3">
                     <dt className="text-[10px] font-bold uppercase tracking-wider text-[#2563EB]">
-                      Recommended Model
+                      Suggested Approach
                     </dt>
                     <dd className="mt-0.5 font-semibold text-[#0B1120]">
                       {liveSummary.engagementModel}
                     </dd>
                     <p className="mt-1 text-[11px] text-[#475569]">
-                      {liveSummary.sprintCadence}
+                      {liveSummary.updateRhythm}
                     </p>
                   </div>
                 </dl>
               </div>
 
-              {/* Clean Text-Free Studio Photo */}
               <WorkplacePhotoFrame
                 src={CONTACT_CONTENT.studioImage}
                 alt={CONTACT_CONTENT.studioImageAlt}
               />
 
-              {/* Direct Contact Card */}
               <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6">
                 <h2 className="font-heading text-base font-bold text-[#0B1120]">
-                  Direct Engineering Desk
+                  Reach Us Directly
                 </h2>
                 <div className="mt-4 space-y-3">
                   <a
@@ -453,6 +428,16 @@ function ContactBriefInner() {
                     <Mail className="h-4 w-4 shrink-0 text-[#06B6D4]" />
                     <span>{SITE_META.email}</span>
                   </a>
+                  {SITE_META.phones.map((phone) => (
+                    <a
+                      key={phone.href}
+                      href={`tel:${phone.href}`}
+                      className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm font-medium text-[#0B1120] transition-colors hover:border-[#06B6D4]"
+                    >
+                      <Phone className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                      <span>{phone.display}</span>
+                    </a>
+                  ))}
                   <div className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#475569]">
                     <MapPin className="h-4 w-4 shrink-0 text-[#2563EB]" />
                     <span>{SITE_META.location}</span>
@@ -460,7 +445,7 @@ function ContactBriefInner() {
                   <div className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#475569]">
                     <Clock className="h-4 w-4 shrink-0 text-[#06B6D4]" />
                     <span>
-                      Technical reply:{" "}
+                      Reply time:{" "}
                       <strong className="font-semibold text-[#0B1120]">
                         {SITE_META.responseTime}
                       </strong>
@@ -481,7 +466,7 @@ export default function ContactPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-7xl px-4 py-24 text-sm text-[#475569]">
-          Loading scoping studio...
+          Loading contact page...
         </div>
       }
     >

@@ -11,9 +11,9 @@ import {
   Check,
   CheckCircle2,
   Clock,
-  Cpu,
   Layers,
   Target,
+  Wrench,
 } from "lucide-react";
 import { SERVICES_CONTENT, type ServiceItem } from "@/data/libream";
 import {
@@ -24,43 +24,66 @@ import {
   SectionHeading,
 } from "@/components/MotionPrimitives";
 
+type GroupFilter = "All" | "Software & Apps" | "Growth & Marketing";
+
 function ServicesExplorerInner() {
   const searchParams = useSearchParams();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [xrayTab, setXrayTab] = useState<"outcomes" | "architecture">(
-    "outcomes"
+  const [groupFilter, setGroupFilter] = useState<GroupFilter>("All");
+  const [activeId, setActiveId] = useState<string>(
+    SERVICES_CONTENT.items[0].id
   );
-  const [selectedFeatureIds, setSelectedFeatureIds] = useState<string[]>([
+  const [detailTab, setDetailTab] = useState<"outcomes" | "how">("outcomes");
+  const [selectedModuleIds, setSelectedModuleIds] = useState<string[]>([
     "web-app",
-    "payments",
+    "local-seo",
   ]);
 
   useEffect(() => {
+    const groupParam = searchParams.get("group");
     const selectedParam = searchParams.get("selected");
-    if (!selectedParam) return;
-    const matchIdx = SERVICES_CONTENT.items.findIndex(
-      (s) => s.id === selectedParam
-    );
-    if (matchIdx >= 0) {
-      setActiveIndex(matchIdx);
+
+    if (groupParam === "growth") {
+      setGroupFilter("Growth & Marketing");
+      const firstGrowth = SERVICES_CONTENT.items.find(
+        (s) => s.group === "Growth & Marketing"
+      );
+      if (firstGrowth && !selectedParam) {
+        setActiveId(firstGrowth.id);
+      }
+    } else if (groupParam === "software") {
+      setGroupFilter("Software & Apps");
+    }
+
+    if (selectedParam) {
+      const found = SERVICES_CONTENT.items.find((s) => s.id === selectedParam);
+      if (found) {
+        setGroupFilter("All");
+        setActiveId(found.id);
+      }
     }
   }, [searchParams]);
 
-  const activeService: ServiceItem = SERVICES_CONTENT.items[activeIndex];
+  const visibleServices = useMemo(() => {
+    if (groupFilter === "All") return SERVICES_CONTENT.items;
+    return SERVICES_CONTENT.items.filter((s) => s.group === groupFilter);
+  }, [groupFilter]);
 
-  function handleKeyDown(e: React.KeyboardEvent, idx: number) {
-    const count = SERVICES_CONTENT.items.length;
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActiveIndex((idx + 1) % count);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActiveIndex((idx - 1 + count) % count);
+  const activeService: ServiceItem =
+    visibleServices.find((s) => s.id === activeId) ?? visibleServices[0];
+
+  function handleGroupChange(nextGroup: GroupFilter) {
+    setGroupFilter(nextGroup);
+    const list =
+      nextGroup === "All"
+        ? SERVICES_CONTENT.items
+        : SERVICES_CONTENT.items.filter((s) => s.group === nextGroup);
+    if (list.length > 0 && !list.some((s) => s.id === activeId)) {
+      setActiveId(list[0].id);
     }
   }
 
-  function toggleFeature(id: string) {
-    setSelectedFeatureIds((prev) =>
+  function toggleModule(id: string) {
+    setSelectedModuleIds((prev) =>
       prev.includes(id)
         ? prev.length > 1
           ? prev.filter((item) => item !== id)
@@ -70,42 +93,28 @@ function ServicesExplorerInner() {
   }
 
   const estimate = useMemo(() => {
-    const chosen = SERVICES_CONTENT.scopeEstimator.features.filter((f) =>
-      selectedFeatureIds.includes(f.id)
+    const chosen = SERVICES_CONTENT.scopeEstimator.modules.filter((m) =>
+      selectedModuleIds.includes(m.id)
     );
-    const minWeeks = chosen.reduce((sum, f) => sum + f.weeksMin, 0);
-    const maxWeeks = chosen.reduce((sum, f) => sum + f.weeksMax, 0);
-    const totalSprints = chosen.reduce((sum, f) => sum + f.sprints, 0) + 1;
+    const minWeeks = chosen.reduce((sum, m) => sum + m.weeksMin, 0);
+    const maxWeeks = chosen.reduce((sum, m) => sum + m.weeksMax, 0);
+    const totalPhases = chosen.reduce((sum, m) => sum + m.sprints, 0);
 
     const recommendedTimeline =
-      maxWeeks <= 4 ? "2–4 Weeks" : maxWeeks <= 9 ? "1–2 Months" : "Ongoing";
+      maxWeeks <= 3
+        ? "As Soon As Possible"
+        : maxWeeks <= 8
+        ? "1–2 Months"
+        : "Ongoing Monthly";
 
-    const sprintBreakdown = [
-      {
-        sprint: "Sprint 1",
-        focus: "Technical RFC, PostgreSQL schema, design tokens & RBAC auth",
-      },
-      ...chosen.map((f, i) => ({
-        sprint: `Sprint ${i + 2}`,
-        focus: `${f.label}: ${f.description}`,
-      })),
-      {
-        sprint: `Sprint ${chosen.length + 2}`,
-        focus: "Cross-device QA, Core Web Vitals profiling & zero-downtime launch",
-      },
-    ];
-
-    const primaryService =
-      selectedFeatureIds.includes("mobile-app") &&
-      !selectedFeatureIds.includes("web-app")
-        ? "Cross-Platform Mobile Apps"
-        : selectedFeatureIds.includes("ai-api") &&
-          selectedFeatureIds.length === 1
-        ? "AI Workflows & API Automation"
-        : selectedFeatureIds.includes("admin-panel") &&
-          !selectedFeatureIds.includes("payments")
-        ? "Internal Ops & Custom Portals"
-        : "SaaS Products & MVPs";
+    const primaryService = selectedModuleIds.includes("paid-ads")
+      ? "Performance Marketing (Paid Ads)"
+      : selectedModuleIds.includes("local-seo") &&
+        !selectedModuleIds.includes("web-app")
+      ? "SEO & Local Search (Google Business)"
+      : selectedModuleIds.includes("mobile-app")
+      ? "Mobile Apps (iOS & Android)"
+      : "Web Apps & Startup MVPs";
 
     const contactHref = `/contact?service=${encodeURIComponent(
       primaryService
@@ -117,12 +126,11 @@ function ServicesExplorerInner() {
       chosen,
       minWeeks,
       maxWeeks,
-      totalSprints,
+      totalPhases,
       recommendedTimeline,
-      sprintBreakdown,
       contactHref,
     };
-  }, [selectedFeatureIds]);
+  }, [selectedModuleIds]);
 
   return (
     <div>
@@ -132,49 +140,87 @@ function ServicesExplorerInner() {
         subheading={SERVICES_CONTENT.subheading}
         rightSlot={
           <a
-            href="#scope-estimator"
+            href="#project-estimator"
             className="group inline-flex items-center gap-2 rounded-xl border border-[#0B1120] bg-white px-5 py-3 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-[#0B1120] hover:text-white"
           >
-            <span>Open Sprint Estimator</span>
+            <span>Open Quick Estimator</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </a>
         }
       />
 
-      {/* 1. Interactive 01–06 Service Explorer + Stack & Deliverables X-Ray */}
+      {/* 1. Interactive 10-Service Explorer (Software + Growth & Marketing) */}
       <section className="border-b border-[#E2E8F0]/80 bg-[#F8FAFC]/65 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            number="01"
-            label="Capabilities 01–06"
-            heading="Interactive Service Blueprints"
-            subheading="Select a service on the left and switch between Business Outcomes and Technical Architecture X-Ray on the right."
-          />
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              number="01"
+              label="10 Focused Services"
+              heading="Everything to Build & Grow Your Business"
+              subheading="Filter by Software & Apps or Growth & Marketing, then select any service to view clear deliverables."
+            />
 
-          <div className="mt-12 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left Column: 01–06 Numbered Selector */}
+            {/* Group Filter Tabs */}
             <div
               role="tablist"
-              aria-label="Libream services"
+              aria-label="Filter services by category"
+              className="inline-flex w-fit flex-wrap gap-1 rounded-2xl border border-[#E2E8F0] bg-white p-1.5 shadow-xs"
+            >
+              {(
+                ["All", "Software & Apps", "Growth & Marketing"] as const
+              ).map((group) => {
+                const isSelected = groupFilter === group;
+                return (
+                  <button
+                    key={group}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => handleGroupChange(group)}
+                    className={`relative cursor-pointer rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                      isSelected
+                        ? "text-white"
+                        : "text-[#475569] hover:text-[#0B1120]"
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="servicesGroupFilter"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 30,
+                        }}
+                        className="absolute inset-0 rounded-xl libream-gradient shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{group}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left Vertical Selector */}
+            <div
+              role="tablist"
+              aria-label="Select a service"
               aria-orientation="vertical"
               className="flex flex-col gap-2.5 lg:col-span-5"
             >
-              {SERVICES_CONTENT.items.map((service, idx) => {
-                const isSelected = idx === activeIndex;
+              {visibleServices.map((service) => {
+                const isSelected = service.id === activeService.id;
                 return (
                   <motion.button
                     key={service.id}
                     role="tab"
-                    id={`svc-tab-${service.id}`}
                     aria-selected={isSelected}
-                    aria-controls={`svc-panel-${service.id}`}
-                    tabIndex={isSelected ? 0 : -1}
                     type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    onKeyDown={(e) => handleKeyDown(e, idx)}
+                    onClick={() => setActiveId(service.id)}
                     whileHover={{ x: 4 }}
                     whileTap={{ scale: 0.99 }}
-                    className={`group relative flex w-full cursor-pointer items-start gap-4 overflow-hidden rounded-2xl border px-5 py-4 text-left transition-colors duration-200 ${
+                    className={`group relative flex w-full cursor-pointer items-start gap-3.5 overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-colors duration-200 ${
                       isSelected
                         ? "border-[#CBD5E1] bg-white shadow-[0_14px_34px_-22px_rgba(11,17,32,0.2)]"
                         : "border-[#E2E8F0]/90 bg-white/65 hover:border-[#CBD5E1] hover:bg-white"
@@ -193,7 +239,7 @@ function ServicesExplorerInner() {
                     )}
 
                     <span
-                      className={`mt-0.5 font-mono text-sm font-bold ${
+                      className={`mt-0.5 font-mono text-xs font-bold ${
                         isSelected
                           ? "libream-gradient-text"
                           : "text-slate-400 group-hover:text-[#0B1120]"
@@ -204,16 +250,20 @@ function ServicesExplorerInner() {
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-heading text-base font-bold text-[#0B1120]">
+                        <h3 className="font-heading text-sm font-bold text-[#0B1120] sm:text-[15px]">
                           {service.title}
                         </h3>
-                        <ArrowRight
-                          className={`h-4 w-4 shrink-0 transition-all duration-200 ${
-                            isSelected
-                              ? "translate-x-0 text-[#2563EB] opacity-100"
-                              : "-translate-x-1 text-slate-400 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                        <span
+                          className={`shrink-0 rounded-md px-2 py-0.5 text-[10px] font-semibold ${
+                            service.group === "Growth & Marketing"
+                              ? "bg-blue-50 text-[#2563EB]"
+                              : "bg-cyan-50 text-cyan-800"
                           }`}
-                        />
+                        >
+                          {service.group === "Growth & Marketing"
+                            ? "Growth"
+                            : "Software"}
+                        </span>
                       </div>
                       <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#475569]">
                         {service.shortDescription}
@@ -224,21 +274,21 @@ function ServicesExplorerInner() {
               })}
             </div>
 
-            {/* Right Column: Detail Panel with X-Ray Toggle */}
-            <div className="lg:col-span-7 lg:sticky lg:top-24" style={{ perspective: 1200 }}>
+            {/* Right Detail Panel */}
+            <div
+              className="lg:sticky lg:top-24 lg:col-span-7"
+              style={{ perspective: 1200 }}
+            >
               <div className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-[0_24px_60px_-30px_rgba(11,17,32,0.16)]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.id}
-                    id={`svc-panel-${activeService.id}`}
-                    role="tabpanel"
-                    aria-labelledby={`svc-tab-${activeService.id}`}
-                    initial={{ opacity: 0, x: 16, rotateY: 3 }}
+                    initial={{ opacity: 0, x: 16, rotateY: 2 }}
                     animate={{ opacity: 1, x: 0, rotateY: 0 }}
                     exit={{ opacity: 0, x: -12, rotateY: -2 }}
-                    transition={{ duration: 0.32, ease: LIBREAM_EASE }}
+                    transition={{ duration: 0.3, ease: LIBREAM_EASE }}
                   >
-                    {/* Pure, text-free header photograph */}
+                    {/* Pure text-free photo */}
                     <div className="aspect-[16/8] w-full overflow-hidden border-b border-[#E2E8F0] bg-slate-100">
                       <motion.img
                         src={activeService.image}
@@ -250,13 +300,12 @@ function ServicesExplorerInner() {
                     </div>
 
                     <div className="p-6 sm:p-8">
-                      {/* Title + Timeline Row (cleanly outside image) */}
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <span className="font-mono text-xs font-bold uppercase tracking-wider libream-gradient-text">
-                            Blueprint {activeService.number}
+                            {activeService.number} • {activeService.group}
                           </span>
-                          <h3 className="mt-1 font-heading text-2xl font-extrabold text-[#0B1120] sm:text-[1.75rem]">
+                          <h3 className="mt-1 font-heading text-2xl font-extrabold text-[#0B1120] sm:text-[1.7rem]">
                             {activeService.title}
                           </h3>
                         </div>
@@ -271,30 +320,24 @@ function ServicesExplorerInner() {
                         {activeService.summary}
                       </p>
 
-                      {/* Stack & Deliverables X-Ray Toggle */}
+                      {/* Toggle: What You Get vs How We Do It */}
                       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#E2E8F0] py-4">
                         <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#475569]">
-                          Inspect Layer
+                          View Details
                         </span>
-                        <div
-                          role="tablist"
-                          aria-label="Inspect business outcomes or technical architecture"
-                          className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1"
-                        >
+                        <div className="inline-flex rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1">
                           <button
                             type="button"
-                            role="tab"
-                            aria-selected={xrayTab === "outcomes"}
-                            onClick={() => setXrayTab("outcomes")}
+                            onClick={() => setDetailTab("outcomes")}
                             className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                              xrayTab === "outcomes"
+                              detailTab === "outcomes"
                                 ? "text-white"
                                 : "text-[#475569] hover:text-[#0B1120]"
                             }`}
                           >
-                            {xrayTab === "outcomes" && (
+                            {detailTab === "outcomes" && (
                               <motion.span
-                                layoutId="servicesXrayTab"
+                                layoutId="serviceDetailToggle"
                                 transition={{
                                   type: "spring",
                                   stiffness: 380,
@@ -304,25 +347,21 @@ function ServicesExplorerInner() {
                               />
                             )}
                             <Briefcase className="relative z-10 h-3.5 w-3.5" />
-                            <span className="relative z-10">
-                              Business Outcomes
-                            </span>
+                            <span className="relative z-10">What You Get</span>
                           </button>
 
                           <button
                             type="button"
-                            role="tab"
-                            aria-selected={xrayTab === "architecture"}
-                            onClick={() => setXrayTab("architecture")}
+                            onClick={() => setDetailTab("how")}
                             className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                              xrayTab === "architecture"
+                              detailTab === "how"
                                 ? "text-white"
                                 : "text-[#475569] hover:text-[#0B1120]"
                             }`}
                           >
-                            {xrayTab === "architecture" && (
+                            {detailTab === "how" && (
                               <motion.span
-                                layoutId="servicesXrayTab"
+                                layoutId="serviceDetailToggle"
                                 transition={{
                                   type: "spring",
                                   stiffness: 380,
@@ -331,77 +370,59 @@ function ServicesExplorerInner() {
                                 className="absolute inset-0 rounded-lg libream-gradient"
                               />
                             )}
-                            <Cpu className="relative z-10 h-3.5 w-3.5" />
-                            <span className="relative z-10">
-                              Technical Architecture
-                            </span>
+                            <Wrench className="relative z-10 h-3.5 w-3.5" />
+                            <span className="relative z-10">How We Do It</span>
                           </button>
                         </div>
                       </div>
 
-                      {/* X-Ray Content */}
                       <div className="mt-5">
                         <AnimatePresence mode="wait">
-                          {xrayTab === "outcomes" ? (
+                          {detailTab === "outcomes" ? (
                             <motion.ul
                               key="outcomes"
-                              initial={{ opacity: 0, y: 10 }}
+                              initial={{ opacity: 0, y: 8 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -8 }}
-                              transition={{ duration: 0.25, ease: LIBREAM_EASE }}
+                              transition={{ duration: 0.24, ease: LIBREAM_EASE }}
                               className="grid gap-3 sm:grid-cols-2"
                             >
-                              {activeService.deliverables.map((item, i) => (
-                                <motion.li
+                              {activeService.deliverables.map((item) => (
+                                <li
                                   key={item}
-                                  initial={{ opacity: 0, y: 10 }}
-                                  animate={{ opacity: 1, y: 0 }}
-                                  transition={{
-                                    duration: 0.28,
-                                    delay: i * 0.05,
-                                    ease: LIBREAM_EASE,
-                                  }}
                                   className="flex items-start gap-2.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs leading-relaxed text-[#0B1120] sm:text-[13px]"
                                 >
                                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
                                   <span>{item}</span>
-                                </motion.li>
+                                </li>
                               ))}
                             </motion.ul>
                           ) : (
                             <motion.div
-                              key="architecture"
-                              initial={{ opacity: 0, y: 10 }}
+                              key="how"
+                              initial={{ opacity: 0, y: 8 }}
                               animate={{ opacity: 1, y: 0 }}
                               exit={{ opacity: 0, y: -8 }}
-                              transition={{ duration: 0.25, ease: LIBREAM_EASE }}
+                              transition={{ duration: 0.24, ease: LIBREAM_EASE }}
                               className="space-y-2.5"
                             >
-                              {activeService.techArchitecture.map((layer, i) => (
-                                <motion.div
+                              {activeService.howWeDoIt.map((layer) => (
+                                <div
                                   key={layer.layer}
-                                  initial={{ opacity: 0, y: 12, rotateX: 8 }}
-                                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                                  style={{ transformPerspective: 800 }}
-                                  transition={{
-                                    duration: 0.3,
-                                    delay: i * 0.06,
-                                    ease: LIBREAM_EASE,
-                                  }}
                                   className="rounded-xl border border-cyan-500/20 bg-gradient-to-r from-[#F8FAFC] to-cyan-50/35 p-4"
                                 >
                                   <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
+                                    <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                                       {layer.layer}
                                     </span>
-                                    <span className="font-mono text-[11px] font-semibold text-[#0B1120]">
-                                      {layer.stack}
+                                    <span className="text-xs font-semibold text-[#0B1120]">
+                                      {layer.tools}
                                     </span>
                                   </div>
                                   <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
                                     {layer.detail}
                                   </p>
-                                </motion.div>
+                                </div>
                               ))}
                             </motion.div>
                           )}
@@ -412,7 +433,7 @@ function ServicesExplorerInner() {
                         <Target className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
                         <p className="text-xs leading-relaxed text-[#475569] sm:text-[13px]">
                           <strong className="font-semibold text-[#0B1120]">
-                            Ideal fit:{" "}
+                            Best suited for:{" "}
                           </strong>
                           {activeService.idealFor}
                         </p>
@@ -420,19 +441,19 @@ function ServicesExplorerInner() {
 
                       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-6">
                         <p className="text-xs text-[#475569]">
-                          Pre-loads{" "}
+                          Selects{" "}
                           <strong className="font-semibold text-[#0B1120]">
                             {activeService.title}
                           </strong>{" "}
-                          in Project Discovery &amp; Scoping.
+                          automatically on our Contact page.
                         </p>
                         <Link
                           href={`/contact?service=${encodeURIComponent(
                             activeService.title
                           )}`}
-                          className="group inline-flex items-center gap-2 rounded-xl libream-gradient px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_26px_-12px_rgba(37,99,235,0.6)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                          className="group inline-flex items-center gap-2 rounded-xl libream-gradient px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_26px_-12px_rgba(37,99,235,0.6)]"
                         >
-                          <span>Scope This Track</span>
+                          <span>Plan This Service</span>
                           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                         </Link>
                       </div>
@@ -445,35 +466,30 @@ function ServicesExplorerInner() {
         </div>
       </section>
 
-      {/* 2. Interactive Sprint Estimator with Rolling Numbers */}
+      {/* 2. Simple Project & Growth Estimator */}
       <section
-        id="scope-estimator"
+        id="project-estimator"
         className="scroll-mt-24 bg-white py-20 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             number="02"
-            label="Sprint Estimator"
+            label="Quick Estimator"
             heading={SERVICES_CONTENT.scopeEstimator.heading}
             subheading={SERVICES_CONTENT.scopeEstimator.subheading}
           />
 
           <Reveal3D className="mt-10">
             <div className="grid gap-8 lg:grid-cols-12">
-              {/* Module Checkboxes */}
               <div className="lg:col-span-7">
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.08em] text-[#475569]">
-                  Select Required Modules
-                </p>
-
                 <div className="grid gap-3.5 sm:grid-cols-2">
-                  {SERVICES_CONTENT.scopeEstimator.features.map((feature) => {
-                    const isOn = selectedFeatureIds.includes(feature.id);
+                  {SERVICES_CONTENT.scopeEstimator.modules.map((mod) => {
+                    const isOn = selectedModuleIds.includes(mod.id);
                     return (
                       <motion.button
-                        key={feature.id}
+                        key={mod.id}
                         type="button"
-                        onClick={() => toggleFeature(feature.id)}
+                        onClick={() => toggleModule(mod.id)}
                         aria-pressed={isOn}
                         whileHover={{ y: -4, scale: 1.01 }}
                         whileTap={{ scale: 0.98 }}
@@ -485,7 +501,7 @@ function ServicesExplorerInner() {
                       >
                         <div className="flex items-center justify-between gap-3">
                           <span className="font-heading text-base font-bold text-[#0B1120]">
-                            {feature.label}
+                            {mod.label}
                           </span>
                           <span
                             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
@@ -498,28 +514,30 @@ function ServicesExplorerInner() {
                           </span>
                         </div>
                         <p className="mt-2 text-xs leading-relaxed text-[#475569]">
-                          {feature.description}
+                          {mod.description}
                         </p>
-                        <span className="mt-3 font-mono text-[11px] font-semibold text-[#2563EB]">
-                          +{feature.weeksMin}
-                          {feature.weeksMax > feature.weeksMin
-                            ? `–${feature.weeksMax}`
-                            : ""}{" "}
-                          wk
-                        </span>
+                        <div className="mt-3 flex items-center justify-between text-[11px] font-semibold">
+                          <span className="text-[#475569]">{mod.group}</span>
+                          <span className="font-mono text-[#2563EB]">
+                            +{mod.weeksMin}
+                            {mod.weeksMax > mod.weeksMin
+                              ? `–${mod.weeksMax}`
+                              : ""}{" "}
+                            wk
+                          </span>
+                        </div>
                       </motion.button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Rolling Number Estimate Card */}
               <div className="lg:col-span-5">
                 <div className="rounded-3xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8">
                   <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-5">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-wider text-[#475569]">
-                        Estimated Duration
+                        Estimated Timeline
                       </p>
                       <p className="mt-1 font-heading text-3xl font-extrabold text-[#0B1120]">
                         <RollingNumber value={estimate.minWeeks} />–
@@ -528,10 +546,10 @@ function ServicesExplorerInner() {
                     </div>
                     <div className="rounded-2xl border border-[#E2E8F0] bg-white px-4 py-2.5 text-right">
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
-                        Sprints
+                        Stages
                       </p>
                       <p className="font-heading text-2xl font-extrabold libream-gradient-text">
-                        <RollingNumber value={estimate.totalSprints} />
+                        <RollingNumber value={estimate.totalPhases} />
                       </p>
                     </div>
                   </div>
@@ -539,40 +557,33 @@ function ServicesExplorerInner() {
                   <div className="mt-5 flex flex-wrap gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-semibold text-[#0B1120]">
                       <Layers className="h-3.5 w-3.5 text-[#06B6D4]" />
-                      {estimate.chosen.length} module
-                      {estimate.chosen.length === 1 ? "" : "s"}
+                      {estimate.chosen.length} item
+                      {estimate.chosen.length === 1 ? "" : "s"} selected
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-semibold text-[#0B1120]">
                       <Calendar className="h-3.5 w-3.5 text-[#2563EB]" />
-                      Target: {estimate.recommendedTimeline}
+                      {estimate.recommendedTimeline}
                     </span>
                   </div>
 
-                  <div className="mt-6">
-                    <h4 className="text-xs font-bold uppercase tracking-[0.08em] text-[#0B1120]">
-                      Sprint Roadmap
-                    </h4>
-                    <ol className="mt-3 space-y-2.5">
-                      {estimate.sprintBreakdown.map((item) => (
-                        <li
-                          key={item.sprint}
-                          className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs leading-relaxed"
-                        >
-                          <span className="shrink-0 font-mono font-bold text-[#2563EB]">
-                            {item.sprint}
-                          </span>
-                          <span className="text-[#475569]">{item.focus}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
+                  <ul className="mt-5 space-y-2">
+                    {estimate.chosen.map((item) => (
+                      <li
+                        key={item.id}
+                        className="flex items-center gap-2.5 rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1120]"
+                      >
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#06B6D4]" />
+                        <span>{item.label}</span>
+                      </li>
+                    ))}
+                  </ul>
 
                   <div className="mt-7">
                     <Link
                       href={estimate.contactHref}
                       className="group flex w-full items-center justify-center gap-2 rounded-xl libream-gradient px-5 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(37,99,235,0.62)] transition-transform hover:scale-[1.015] active:scale-[0.98]"
                     >
-                      <span>Send This Scope</span>
+                      <span>Send This Plan to Libream</span>
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </Link>
                   </div>
@@ -591,7 +602,7 @@ export default function ServicesPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-7xl px-4 py-24 text-sm text-[#475569]">
-          Loading engineering blueprints...
+          Loading services...
         </div>
       }
     >

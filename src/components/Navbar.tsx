@@ -24,12 +24,17 @@ export function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
+  function isLinkActive(href: string) {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
   return (
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-[#E2E8F0]/90 bg-white/92 backdrop-blur-xl shadow-[0_8px_30px_-22px_rgba(11,17,32,0.18)]"
-          : "border-b border-[#E2E8F0]/60 bg-white/88 backdrop-blur-md"
+          ? "border-b border-[#E2E8F0]/90 bg-white/94 backdrop-blur-xl shadow-[0_8px_30px_-22px_rgba(11,17,32,0.18)]"
+          : "border-b border-[#E2E8F0]/60 bg-white/90 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -47,19 +52,19 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Center: Multi-Page Nav Links with morphing layoutId indicator */}
+        {/* Center: Ordered Multi-Page Nav Links (Home -> Our Lab -> Services -> ...) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-0.5 xl:gap-1 lg:flex"
         >
           {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = isLinkActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 xl:px-3.5 ${
                   isActive
                     ? "font-semibold text-[#0B1120]"
                     : "text-[#475569] hover:text-[#0B1120]"
@@ -70,7 +75,7 @@ export function Navbar() {
                   <motion.span
                     layoutId="activeRouteIndicator"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute bottom-0.5 left-3.5 right-3.5 h-[2px] rounded-full libream-gradient"
+                    className="absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full libream-gradient"
                   />
                 )}
               </Link>
@@ -78,7 +83,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Primary CTA ("Scope a Build") + Mobile Hamburger */}
+        {/* Right: Primary CTA + Mobile Hamburger */}
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
@@ -118,22 +123,8 @@ export function Navbar() {
               aria-label="Mobile navigation"
               className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
             >
-              <Link
-                href="/"
-                className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
-                  pathname === "/"
-                    ? "bg-[#F8FAFC] font-semibold text-[#0B1120]"
-                    : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0B1120]"
-                }`}
-              >
-                <span>Home</span>
-                {pathname === "/" && (
-                  <span className="h-1.5 w-1.5 rounded-full libream-gradient" />
-                )}
-              </Link>
-
               {NAV_LINKS.map((link) => {
-                const isActive = pathname === link.href;
+                const isActive = isLinkActive(link.href);
                 return (
                   <Link
                     key={link.href}
