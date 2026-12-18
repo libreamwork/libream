@@ -2,12 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Briefcase,
-  CheckCircle2,
-  MapPin,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { BUILD_WITH_US_CONTENT } from "@/data/libream";
 import {
   PageHero,
@@ -29,21 +24,16 @@ export default function BuildWithUsPage() {
   const [error, setError] = useState("");
 
   function scrollToApplication(areaTitle?: string) {
-    if (areaTitle) {
-      setInterestArea(areaTitle);
-    }
-    const formEl = document.getElementById("career-application");
-    if (formEl) {
-      formEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (areaTitle) setInterestArea(areaTitle);
+    document
+      .getElementById("career-application")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !aboutWork.trim()) {
-      setError(
-        "Please enter your full name, email address, and a brief note about your work."
-      );
+      setError("Please enter your name, email, and a short note about your work.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -55,10 +45,10 @@ export default function BuildWithUsPage() {
   }
 
   const inputBase =
-    "w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#0B1120] placeholder:text-slate-400 transition-colors focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]/25";
+    "w-full rounded-xl border border-white/15 bg-[#060911] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-500/20";
 
   return (
-    <div>
+    <div className="bg-[#060911]">
       <PageHero
         eyebrow={BUILD_WITH_US_CONTENT.eyebrow}
         heading={BUILD_WITH_US_CONTENT.heading}
@@ -67,25 +57,21 @@ export default function BuildWithUsPage() {
           <button
             type="button"
             onClick={() => scrollToApplication()}
-            className="group inline-flex cursor-pointer items-center gap-2 rounded-xl libream-gradient px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_26px_-12px_rgba(37,99,235,0.6)]"
+            className="group inline-flex cursor-pointer items-center gap-2 rounded-full libream-gradient px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(6,182,212,0.55)]"
           >
-            <span>Send Your Application</span>
+            <span>Apply Now</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </button>
         }
       />
 
-      {/* 1. Studio Culture & Authentic Team Photography */}
-      <section className="border-b border-[#E2E8F0]/80 bg-white py-16 sm:py-20">
+      {/* 1. Studio Photos & 3 Short Values */}
+      <section className="border-b border-white/10 bg-[#060911] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-3">
             {BUILD_WITH_US_CONTENT.photos.map((photo, idx) => (
               <Reveal3D key={photo.id} delay={idx * 0.08}>
-                <WorkplacePhotoFrame
-                  src={photo.src}
-                  alt={photo.alt}
-                  caption={photo.caption}
-                />
+                <WorkplacePhotoFrame src={photo.src} alt={photo.alt} />
               </Reveal3D>
             ))}
           </div>
@@ -95,14 +81,12 @@ export default function BuildWithUsPage() {
               <Reveal3D key={val.title} delay={idx * 0.08}>
                 <SpotlightCard
                   className="h-full"
-                  innerClassName="bg-[#F8FAFC] p-6 sm:p-7"
+                  innerClassName="bg-[#0D1322] p-6"
                 >
-                  <h2 className="font-heading text-lg font-bold text-[#0B1120]">
+                  <h2 className="font-heading text-lg font-bold text-white">
                     {val.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                    {val.detail}
-                  </p>
+                  <p className="mt-1.5 text-sm text-slate-400">{val.detail}</p>
                 </SpotlightCard>
               </Reveal3D>
             ))}
@@ -110,52 +94,37 @@ export default function BuildWithUsPage() {
         </div>
       </section>
 
-      {/* 2. Clean Open Opportunities Directory (Informational — No Mandatory Selection Needed) */}
-      <section className="border-b border-[#E2E8F0]/80 bg-[#F8FAFC]/70 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 2. Compact Single-Line Open Areas Directory */}
+      <section className="border-b border-white/10 bg-[#0A0F1D] py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             number="01"
-            label="Areas We Welcome Talent"
-            heading="Opportunities Across Libream"
-            subheading="We hire thoughtful developers, designers, and digital marketers—and we always welcome open introductions even if your exact title is not listed."
+            label="Open Areas"
+            heading="Opportunities at Libream"
           />
 
-          <div className="mt-10 divide-y divide-[#E2E8F0] overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-xs">
+          <div className="mt-10 divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/10 bg-[#0D1322]">
             {BUILD_WITH_US_CONTENT.openAreas.map((area) => (
               <div
                 key={area.id}
-                className="flex flex-col justify-between gap-4 p-6 transition-colors hover:bg-[#F8FAFC]/80 sm:flex-row sm:items-center sm:p-7"
+                className="flex flex-col justify-between gap-4 px-6 py-5 transition-colors hover:bg-white/[0.03] sm:flex-row sm:items-center sm:px-8"
               >
-                <div className="max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                    <span className="rounded-full border border-cyan-500/25 bg-cyan-50 px-2.5 py-0.5 font-semibold text-[#2563EB]">
-                      {area.department}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[#475569]">
-                      <Briefcase className="h-3.5 w-3.5 text-slate-400" />
-                      {area.type}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-[#475569]">
-                      <MapPin className="h-3.5 w-3.5 text-slate-400" />
-                      {area.location}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-2.5 font-heading text-xl font-bold text-[#0B1120]">
+                <div>
+                  <h3 className="font-heading text-lg font-bold text-white">
                     {area.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
-                    {area.summary}
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    {area.department} • {area.type} • {area.location}
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => scrollToApplication(area.title)}
-                  className="group inline-flex w-fit shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[#0B1120] bg-white px-4 py-2.5 text-sm font-semibold text-[#0B1120] transition-colors hover:bg-[#0B1120] hover:text-white"
+                  className="group inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10"
                 >
                   <span>Apply</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="h-3.5 w-3.5 text-cyan-400 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
               </div>
             ))}
@@ -163,78 +132,50 @@ export default function BuildWithUsPage() {
         </div>
       </section>
 
-      {/* 3. Professional General Application Form */}
+      {/* 3. Clean General Application Form */}
       <section
         id="career-application"
-        className="scroll-mt-24 bg-white py-20 sm:py-24"
+        className="scroll-mt-24 bg-[#060911] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 shadow-[0_24px_60px_-30px_rgba(11,17,32,0.12)] sm:p-10">
-            <span className="inline-block rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-              Introduce Yourself
-            </span>
-            <h2 className="mt-3 font-heading text-2xl font-extrabold text-[#0B1120] sm:text-3xl">
+          <div className="rounded-3xl border border-white/10 bg-[#0D1322] p-7 sm:p-10">
+            <h2 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
               Apply to Join Libream
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-              Every message goes straight to our founders and team leads—no
-              automated resume filters. Share your contact details, links to
-              your work, and a short note.
+            <p className="mt-1.5 text-sm text-slate-400">
+              Share your details and links to your work. Every application is reviewed directly by our team.
             </p>
 
             {submittedRef ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="mt-7 rounded-2xl border border-cyan-500/30 bg-white p-6 sm:p-7"
+                className="mt-7 flex items-start gap-3.5 rounded-2xl border border-cyan-500/35 bg-cyan-500/10 p-6"
               >
-                <div className="flex items-start gap-3.5">
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#06B6D4]" />
-                  <div>
-                    <p className="font-mono text-xs font-bold text-[#2563EB]">
-                      REFERENCE: {submittedRef}
-                    </p>
-                    <h3 className="mt-1 font-heading text-xl font-bold text-[#0B1120]">
-                      Thank you for applying, {fullName}.
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-                      We have received your application ({interestArea}) and
-                      will review your links personally. If there is a good
-                      match, we will email you at{" "}
-                      <strong className="font-semibold text-[#0B1120]">
-                        {email}
-                      </strong>
-                      .
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSubmittedRef(null);
-                        setFullName("");
-                        setEmail("");
-                        setPhone("");
-                        setPortfolioUrl("");
-                        setLinkedinUrl("");
-                        setAboutWork("");
-                      }}
-                      className="mt-4 cursor-pointer text-xs font-semibold text-[#2563EB] hover:underline"
-                    >
-                      Submit another application
-                    </button>
-                  </div>
+                <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-cyan-400" />
+                <div>
+                  <p className="font-mono text-xs font-bold text-cyan-300">
+                    {submittedRef}
+                  </p>
+                  <h3 className="mt-1 font-heading text-lg font-bold text-white">
+                    Application received. Thank you, {fullName}.
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-300">
+                    We will review your links and reply to {email}.
+                  </p>
                 </div>
               </motion.div>
             ) : (
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="mt-7 space-y-5"
+                className="mt-7 space-y-4"
               >
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="career-name"
-                      className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
+                      className="mb-1.5 block text-xs font-semibold text-slate-200"
                     >
                       Full Name *
                     </label>
@@ -244,17 +185,16 @@ export default function BuildWithUsPage() {
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Your full name"
+                      placeholder="Your name"
                       className={inputBase}
                     />
                   </div>
-
                   <div>
                     <label
                       htmlFor="career-email"
-                      className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
+                      className="mb-1.5 block text-xs font-semibold text-slate-200"
                     >
-                      Email Address *
+                      Email *
                     </label>
                     <input
                       id="career-email"
@@ -272,7 +212,7 @@ export default function BuildWithUsPage() {
                   <div>
                     <label
                       htmlFor="career-phone"
-                      className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
+                      className="mb-1.5 block text-xs font-semibold text-slate-200"
                     >
                       Phone / WhatsApp (Optional)
                     </label>
@@ -285,11 +225,10 @@ export default function BuildWithUsPage() {
                       className={inputBase}
                     />
                   </div>
-
                   <div>
                     <label
                       htmlFor="career-area"
-                      className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
+                      className="mb-1.5 block text-xs font-semibold text-slate-200"
                     >
                       Area of Interest (Optional)
                     </label>
@@ -317,9 +256,9 @@ export default function BuildWithUsPage() {
                   <div>
                     <label
                       htmlFor="career-portfolio"
-                      className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
+                      className="mb-1.5 block text-xs font-semibold text-slate-200"
                     >
-                      Portfolio, GitHub, or Resume Link
+                      Portfolio, GitHub, or Resume URL
                     </label>
                     <input
                       id="career-portfolio"
@@ -330,20 +269,19 @@ export default function BuildWithUsPage() {
                       className={inputBase}
                     />
                   </div>
-
                   <div>
                     <label
                       htmlFor="career-linkedin"
-                      className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
+                      className="mb-1.5 block text-xs font-semibold text-slate-200"
                     >
-                      LinkedIn Profile (Optional)
+                      LinkedIn (Optional)
                     </label>
                     <input
                       id="career-linkedin"
                       type="url"
                       value={linkedinUrl}
                       onChange={(e) => setLinkedinUrl(e.target.value)}
-                      placeholder="https://linkedin.com/in/yourname"
+                      placeholder="https://linkedin.com/in/you"
                       className={inputBase}
                     />
                   </div>
@@ -352,36 +290,34 @@ export default function BuildWithUsPage() {
                 <div>
                   <label
                     htmlFor="career-about"
-                    className="mb-1.5 block text-xs font-semibold text-[#0B1120]"
+                    className="mb-1.5 block text-xs font-semibold text-slate-200"
                   >
-                    Tell us about yourself and the best work you&apos;ve done *
+                    Tell us about your work *
                   </label>
                   <textarea
                     id="career-about"
-                    rows={5}
+                    rows={4}
                     required
                     value={aboutWork}
                     onChange={(e) => setAboutWork(e.target.value)}
-                    placeholder="Share a quick introduction, projects or campaigns you are proud of, and how you like to work."
+                    placeholder="Share a brief intro and projects you are proud of."
                     className={inputBase}
                   />
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-xs font-medium text-rose-600">
+                  <p role="alert" className="text-xs font-medium text-rose-400">
                     {error}
                   </p>
                 )}
 
-                <motion.button
+                <button
                   type="submit"
-                  whileHover={{ scale: 1.015 }}
-                  whileTap={{ scale: 0.97 }}
-                  className="group inline-flex cursor-pointer items-center gap-2 rounded-xl libream-gradient px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-12px_rgba(37,99,235,0.62)]"
+                  className="group inline-flex cursor-pointer items-center gap-2 rounded-full libream-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(6,182,212,0.55)]"
                 >
                   <span>Submit Application</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </motion.button>
+                </button>
               </form>
             )}
           </div>

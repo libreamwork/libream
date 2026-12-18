@@ -19,6 +19,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://libream.com"
+  ),
   title: {
     default: SITE_META.title,
     template: "%s | Libream",
@@ -44,9 +47,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} dark`}
     >
-      <body className="bg-white text-[#0B1120] antialiased selection:bg-cyan-500/20">
+      <body className="bg-[#060911] text-[#F8FAFC] antialiased selection:bg-cyan-500/30">
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

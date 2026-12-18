@@ -27,7 +27,7 @@ function renderInline(text: string): React.ReactNode[] {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#2563EB] underline decoration-cyan-500/45 underline-offset-4 transition-colors hover:text-[#06B6D4]"
+              className="font-semibold text-cyan-300 underline decoration-cyan-400/45 underline-offset-4 transition-colors hover:text-white"
             >
               {label}
             </a>
@@ -35,7 +35,7 @@ function renderInline(text: string): React.ReactNode[] {
             <Link
               key={`link-${match.index}`}
               href={href}
-              className="font-semibold text-[#2563EB] underline decoration-cyan-500/45 underline-offset-4 transition-colors hover:text-[#06B6D4]"
+              className="font-semibold text-cyan-300 underline decoration-cyan-400/45 underline-offset-4 transition-colors hover:text-white"
             >
               {label}
             </Link>
@@ -44,10 +44,7 @@ function renderInline(text: string): React.ReactNode[] {
       }
     } else if (token.startsWith("**")) {
       nodes.push(
-        <strong
-          key={`bold-${match.index}`}
-          className="font-semibold text-[#0B1120]"
-        >
+        <strong key={`bold-${match.index}`} className="font-semibold text-white">
           {token.slice(2, -2)}
         </strong>
       );
@@ -55,7 +52,7 @@ function renderInline(text: string): React.ReactNode[] {
       nodes.push(
         <code
           key={`code-${match.index}`}
-          className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-[0.9em] text-[#0B1120]"
+          className="rounded-md border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[0.9em] text-cyan-200"
         >
           {token.slice(1, -1)}
         </code>
@@ -85,7 +82,7 @@ export function MarkdownRenderer({ content }: { content: string }) {
       blocks.push(
         <p
           key={`p-${blocks.length}`}
-          className="text-base leading-8 text-[#475569] sm:text-[1.0625rem]"
+          className="text-base leading-8 text-slate-300 sm:text-[1.0625rem]"
         >
           {renderInline(text)}
         </p>
@@ -99,12 +96,12 @@ export function MarkdownRenderer({ content }: { content: string }) {
     blocks.push(
       <ul
         key={`ul-${blocks.length}`}
-        className="space-y-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-6"
+        className="space-y-3 rounded-2xl border border-white/10 bg-[#0D1322] p-5 sm:p-6"
       >
         {listItems.map((item, idx) => (
           <li
             key={idx}
-            className="flex items-start gap-3 text-sm leading-relaxed text-[#0B1120] sm:text-base"
+            className="flex items-start gap-3 text-sm leading-relaxed text-slate-200 sm:text-base"
           >
             <span className="mt-2 h-2 w-2 shrink-0 rounded-full libream-gradient" />
             <span>{renderInline(item)}</span>
@@ -130,7 +127,7 @@ export function MarkdownRenderer({ content }: { content: string }) {
       blocks.push(
         <h2
           key={`h2-${blocks.length}`}
-          className="pt-4 font-heading text-2xl font-extrabold tracking-tight text-[#0B1120] sm:text-[1.65rem]"
+          className="pt-4 font-heading text-2xl font-extrabold tracking-tight text-white sm:text-[1.65rem]"
         >
           {line.slice(3).trim()}
         </h2>
@@ -144,7 +141,7 @@ export function MarkdownRenderer({ content }: { content: string }) {
       blocks.push(
         <h3
           key={`h3-${blocks.length}`}
-          className="pt-2 font-heading text-xl font-bold text-[#0B1120]"
+          className="pt-2 font-heading text-xl font-bold text-white"
         >
           {line.slice(4).trim()}
         </h3>

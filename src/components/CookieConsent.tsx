@@ -63,7 +63,7 @@ export function CookieConsent() {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
-      // Ignore storage failures
+      // Ignore storage errors
     }
     setAnalytics(nextAnalytics);
     setMarketing(nextMarketing);
@@ -82,47 +82,39 @@ export function CookieConsent() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: "100%" }}
           transition={{ duration: 0.36, ease: LIBREAM_EASE }}
-          className="fixed bottom-0 left-0 right-0 z-[75] w-full border-t border-[#CBD5E1] bg-white/96 shadow-[0_-16px_44px_-18px_rgba(11,17,32,0.2)] backdrop-blur-xl"
+          className="fixed bottom-0 left-0 right-0 z-[75] w-full border-t border-white/12 bg-[#0B101D]/95 shadow-[0_-20px_50px_-18px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
         >
           <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-            {/* Horizontal Main Bar */}
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-start gap-3.5 lg:items-center">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl libream-gradient text-white shadow-xs lg:mt-0">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full libream-gradient text-white lg:mt-0">
                   <Cookie className="h-4 w-4" />
                 </span>
                 <div className="max-w-3xl">
-                  <div className="flex items-center gap-2">
-                    <h2 className="font-heading text-sm font-bold text-[#0B1120] sm:text-[15px]">
-                      We respect your privacy
-                    </h2>
-                    <span className="hidden rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#475569] sm:inline-block">
-                      Cookie Notice
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#475569] sm:text-[13px]">
-                    Libream uses cookies to keep pages running smoothly,
-                    understand which guides help visitors most, and measure ad
-                    performance accurately.
+                  <h2 className="font-heading text-sm font-bold text-white">
+                    Cookie Preferences
+                  </h2>
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+                    We use cookies for smooth browsing, page insights, and
+                    campaign measurement. Pick your preference anytime.
                   </p>
                 </div>
               </div>
 
-              {/* Action Controls */}
               <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
                 <button
                   type="button"
                   onClick={() => setShowCustomize((v) => !v)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-[#0B1120] transition-colors hover:border-[#06B6D4]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-400/60"
                 >
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#06B6D4]" />
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-cyan-400" />
                   <span>{showCustomize ? "Hide Settings" : "Customize"}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => saveConsent(false, false)}
-                  className="cursor-pointer rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-semibold text-[#475569] transition-colors hover:border-[#0B1120] hover:text-[#0B1120]"
+                  className="cursor-pointer rounded-full border border-white/12 bg-transparent px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:border-white/40 hover:text-white"
                 >
                   Essential Only
                 </button>
@@ -132,7 +124,7 @@ export function CookieConsent() {
                     type="button"
                     whileTap={{ scale: 0.97 }}
                     onClick={() => saveConsent(analytics, marketing)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl libream-gradient px-4 py-2 text-xs font-semibold text-white shadow-sm"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full libream-gradient px-4 py-2 text-xs font-semibold text-white"
                   >
                     <Check className="h-3.5 w-3.5" />
                     <span>Save Choices</span>
@@ -142,7 +134,7 @@ export function CookieConsent() {
                     type="button"
                     whileTap={{ scale: 0.97 }}
                     onClick={() => saveConsent(true, true)}
-                    className="cursor-pointer rounded-xl libream-gradient px-4 py-2 text-xs font-semibold text-white shadow-sm"
+                    className="cursor-pointer rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#060911] transition-opacity hover:opacity-90"
                   >
                     Accept All
                   </motion.button>
@@ -152,14 +144,13 @@ export function CookieConsent() {
                   type="button"
                   onClick={() => saveConsent(false, false)}
                   aria-label="Dismiss cookie bar with essential cookies only"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] transition-colors hover:text-[#0B1120]"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-slate-400 transition-colors hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            {/* Expandable Horizontal Preferences Row */}
             <AnimatePresence initial={false}>
               {showCustomize && (
                 <motion.div
@@ -169,30 +160,28 @@ export function CookieConsent() {
                   transition={{ duration: 0.26, ease: LIBREAM_EASE }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 grid gap-3 border-t border-[#E2E8F0] pt-4 md:grid-cols-3">
-                    {/* Essential */}
-                    <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
+                  <div className="mt-4 grid gap-3 border-t border-white/10 pt-4 md:grid-cols-3">
+                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
                       <div>
-                        <p className="text-xs font-bold text-[#0B1120]">
+                        <p className="text-xs font-bold text-white">
                           Essential Cookies
                         </p>
-                        <p className="mt-0.5 text-[11px] text-[#475569]">
-                          Required for core navigation and saving preferences.
+                        <p className="mt-0.5 text-[11px] text-slate-400">
+                          Required for core navigation and saved preferences.
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-full bg-slate-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0B1120]">
+                      <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase text-cyan-300">
                         Always On
                       </span>
                     </div>
 
-                    {/* Analytics */}
-                    <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3">
+                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
                       <div>
-                        <p className="text-xs font-bold text-[#0B1120]">
+                        <p className="text-xs font-bold text-white">
                           Analytics &amp; Insights
                         </p>
-                        <p className="mt-0.5 text-[11px] text-[#475569]">
-                          Measures which pages and guides help visitors most.
+                        <p className="mt-0.5 text-[11px] text-slate-400">
+                          Helps us see which guides and pages help most.
                         </p>
                       </div>
                       <button
@@ -202,7 +191,7 @@ export function CookieConsent() {
                         aria-label="Toggle analytics cookies"
                         onClick={() => setAnalytics((v) => !v)}
                         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors ${
-                          analytics ? "libream-gradient" : "bg-slate-200"
+                          analytics ? "libream-gradient" : "bg-white/15"
                         }`}
                       >
                         <motion.span
@@ -219,14 +208,13 @@ export function CookieConsent() {
                       </button>
                     </div>
 
-                    {/* Marketing */}
-                    <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3">
+                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
                       <div>
-                        <p className="text-xs font-bold text-[#0B1120]">
-                          Marketing &amp; Lead Attribution
+                        <p className="text-xs font-bold text-white">
+                          Marketing &amp; Attribution
                         </p>
-                        <p className="mt-0.5 text-[11px] text-[#475569]">
-                          Helps connect ad clicks to genuine enquiries.
+                        <p className="mt-0.5 text-[11px] text-slate-400">
+                          Connects ad clicks to genuine enquiries.
                         </p>
                       </div>
                       <button
@@ -236,7 +224,7 @@ export function CookieConsent() {
                         aria-label="Toggle marketing cookies"
                         onClick={() => setMarketing((v) => !v)}
                         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors ${
-                          marketing ? "libream-gradient" : "bg-slate-200"
+                          marketing ? "libream-gradient" : "bg-white/15"
                         }`}
                       >
                         <motion.span
