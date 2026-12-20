@@ -537,11 +537,11 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 1.75, ease: LIBREAM_EASE }}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#E8DFD5] bg-white/90 px-4 py-1.5 shadow-sm backdrop-blur-md"
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#1F1A17]/20 bg-transparent px-4 py-1.5"
             >
               <span className="h-2 w-2 rounded-full bg-[#C85332]" />
               <span className="font-mono-label text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1F1A17]">
-                {SERVICES_CONTENT.eyebrow} • One Studio Card
+                {SERVICES_CONTENT.eyebrow}
               </span>
             </motion.div>
 
@@ -550,7 +550,7 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
               animate={{ opacity: 1, y: 0, rotateX: 0 }}
               style={{ transformPerspective: 1000 }}
               transition={{ duration: 0.6, delay: 1.85, ease: LIBREAM_EASE }}
-              className="font-heading text-5xl font-extrabold leading-[1.02] tracking-[-0.035em] text-[#1F1A17] drop-shadow-[0_2px_14px_rgba(249,246,240,0.85)] sm:text-6xl lg:text-[4.75rem]"
+              className="font-heading text-5xl font-extrabold leading-[1.02] tracking-[-0.035em] text-[#1F1A17] sm:text-6xl lg:text-[4.75rem]"
             >
               {HOME_CONTENT.hero.line1}
               <br />
@@ -589,7 +589,7 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
                 <Link
                   href={HOME_CONTENT.hero.secondaryCta.href}
                   prefetch={true}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E8DFD5] bg-white px-7 py-3.5 text-sm font-semibold text-[#1F1A17] shadow-sm transition-colors hover:border-[#1F1A17] hover:bg-[#1F1A17] hover:text-[#F9F6F0]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#1F1A17]/30 bg-transparent px-7 py-3.5 text-sm font-semibold text-[#1F1A17] transition-colors hover:border-[#1F1A17] hover:bg-[#1F1A17] hover:text-[#F9F6F0]"
                 >
                   <span>{HOME_CONTENT.hero.secondaryCta.label}</span>
                   <ArrowUpRight className="h-4 w-4" />
