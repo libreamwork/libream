@@ -12,7 +12,6 @@ import {
   X,
 } from "lucide-react";
 import { NAV_LINKS, SITE_META } from "@/data/libream";
-import { LIBREAM_EASE } from "./MotionPrimitives";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -27,6 +26,11 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    NAV_LINKS.forEach((link) => router.prefetch(link.href));
+    router.prefetch("/contact");
+  }, [router]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -49,49 +53,46 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full transition-[background-color,box-shadow,border-color] duration-150 ${
         scrolled
-          ? "border-b border-white/10 bg-[#060911]/88 backdrop-blur-2xl shadow-[0_14px_40px_-20px_rgba(0,0,0,0.85)]"
-          : "border-b border-white/[0.06] bg-[#060911]/75 backdrop-blur-xl"
+          ? "border-b border-[#E8DFD5] bg-[#F9F6F0]/95 backdrop-blur-md shadow-[0_8px_24px_-18px_rgba(92,46,30,0.22)]"
+          : "border-b border-[#E8DFD5] bg-[#F9F6F0]"
       }`}
     >
-      <div className="mx-auto flex h-[80px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Left: Dark-Mode Libream Logo */}
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Left: newlogo.png crisp and properly sized */}
         <Link
           href="/"
+          prefetch={true}
           aria-label="Libream home"
           className="group flex shrink-0 items-center focus-visible:rounded-lg"
         >
           <img
             src={SITE_META.logoSrc}
             alt="Libream"
-            style={{ height: 34, width: "auto" }}
-            className="h-[34px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            style={{ height: 40, width: "auto" }}
+            className="h-10 w-auto object-contain transition-transform duration-150 group-hover:scale-[1.02]"
           />
         </Link>
 
-        {/* Center: Floating Pill-Dock Capsule Navbar with < and > Circular Arrows */}
+        {/* Center: Warm Brown Editorial Pill Navigation (not black) */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center lg:flex"
         >
-          <div className="flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0D1322]/90 p-1.5 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.75)] backdrop-blur-2xl">
-            {/* Left Circular Step Button */}
-            <motion.button
+          <div className="flex items-center gap-1 rounded-full border border-[#E8DFD5] bg-white p-1 shadow-sm">
+            <button
               type="button"
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
               onClick={() => stepRoute(-1)}
               aria-label="Previous section"
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-cyan-400/50 hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#E8DFD5] bg-[#F9F6F0] text-[#5C2E1E] transition-colors duration-100 hover:border-[#C85332] hover:bg-[#C85332] hover:text-white active:scale-95"
             >
               <ChevronLeft className="h-4 w-4" />
-            </motion.button>
+            </button>
 
-            {/* Pill Buttons Track */}
             <div
               ref={pillScrollRef}
-              className="no-scrollbar flex max-w-[660px] items-center gap-1 overflow-x-auto px-0.5 xl:max-w-none"
+              className="no-scrollbar flex max-w-[660px] items-center gap-0.5 overflow-x-auto px-0.5 xl:max-w-none"
             >
               {NAV_LINKS.map((link) => {
                 const isActive = isLinkActive(link.href);
@@ -99,22 +100,19 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    prefetch={true}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 xl:text-[13px] ${
+                    className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors duration-100 ${
                       isActive
-                        ? "text-[#060911]"
-                        : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                        ? "text-[#F9F6F0]"
+                        : "text-[#5C2E1E] hover:bg-[#F9F6F0] hover:text-[#C85332]"
                     }`}
                   >
                     {isActive && (
                       <motion.span
-                        layoutId="pillDockActiveTab"
-                        transition={{
-                          type: "spring",
-                          stiffness: 420,
-                          damping: 32,
-                        }}
-                        className="absolute inset-0 rounded-full bg-white shadow-[0_6px_20px_-6px_rgba(255,255,255,0.6)]"
+                        layoutId="navBrownActiveTab"
+                        transition={{ duration: 0.09, ease: "easeOut" }}
+                        className="absolute inset-0 rounded-full bg-[#C85332]"
                       />
                     )}
                     <span className="relative z-10">{link.label}</span>
@@ -123,28 +121,26 @@ export function Navbar() {
               })}
             </div>
 
-            {/* Right Circular Step Button */}
-            <motion.button
+            <button
               type="button"
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
               onClick={() => stepRoute(1)}
               aria-label="Next section"
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-cyan-400/50 hover:bg-white/10 hover:text-white"
+              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#E8DFD5] bg-[#F9F6F0] text-[#5C2E1E] transition-colors duration-100 hover:border-[#C85332] hover:bg-[#C85332] hover:text-white active:scale-95"
             >
               <ChevronRight className="h-4 w-4" />
-            </motion.button>
+            </button>
           </div>
         </nav>
 
-        {/* Right: Glowing Pill CTA + Mobile Hamburger */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: Matte Terracotta Let's Talk CTA + Mobile Toggle (no theme toggle) */}
+        <div className="flex items-center gap-2">
           <Link
             href="/contact"
-            className="group hidden items-center gap-2 rounded-full libream-gradient px-4 py-2 text-xs font-semibold text-white shadow-[0_0_26px_-6px_rgba(6,182,212,0.7)] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] sm:inline-flex xl:px-5 xl:py-2.5 xl:text-sm"
+            prefetch={true}
+            className="group hidden items-center gap-2 rounded-full bg-[#C85332] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#9E3B1E] active:scale-[0.98] sm:inline-flex"
           >
             <span>{SITE_META.primaryCtaLabel}</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
           </Link>
 
           <button
@@ -152,7 +148,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-[#0D1322] text-white transition-colors hover:border-cyan-400/50 lg:hidden"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E8DFD5] bg-white text-[#5C2E1E] transition-colors hover:border-[#7A3B26] lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -163,15 +159,14 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: LIBREAM_EASE }}
-            className="overflow-hidden border-t border-white/10 bg-[#080C17] lg:hidden"
+            transition={{ duration: 0.14 }}
+            className="overflow-hidden border-t border-[#E8DFD5] bg-[#F9F6F0] lg:hidden"
           >
             <nav
               aria-label="Mobile navigation"
@@ -183,23 +178,22 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    prefetch={true}
                     className={`flex items-center justify-between rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-white font-semibold text-[#060911]"
-                        : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+                        ? "bg-[#C85332] font-semibold text-white"
+                        : "text-[#5C2E1E] hover:bg-white hover:text-[#C85332]"
                     }`}
                   >
                     <span>{link.label}</span>
-                    {isActive && (
-                      <span className="h-2 w-2 rounded-full libream-gradient" />
-                    )}
                   </Link>
                 );
               })}
 
               <Link
                 href="/contact"
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full libream-gradient px-4 py-3 text-sm font-semibold text-white"
+                prefetch={true}
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#C85332] px-4 py-3 text-sm font-semibold text-white hover:bg-[#9E3B1E]"
               >
                 <span>{SITE_META.primaryCtaLabel}</span>
                 <ArrowRight className="h-4 w-4" />

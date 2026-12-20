@@ -91,13 +91,13 @@ export const SITE_META = {
     "Libream builds custom websites, web apps, and mobile apps paired with paid ads, local SEO, and clear lead tracking.",
   tagline: "Custom software, growth campaigns, and cloud tools crafted in one studio.",
   copyright: "© 2026 Libream. All rights reserved.",
-  logoSrc: "/images/libream-logo-dark.png",
-  iconSrc: "/images/libream-mark.png",
+  logoSrc: "/images/newlogo.png",
+  iconSrc: "/images/favicon-terracotta.png?v=2",
   primaryCtaLabel: "Let's Talk",
   email: "support@libream.com",
   phones: [
-    { display: "877 858 1190", href: "+918778581190" },
-    { display: "95854 84909", href: "+919585484909" },
+    { display: "+918778581190", href: "+918778581190" },
+    { display: "+919585484909", href: "+919585484909" },
   ],
   location: "India • Serving Clients Worldwide",
   responseTime: "Within 24 hours",
@@ -108,17 +108,16 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Our Lab", href: "/our-lab" },
   { label: "Our Services", href: "/services" },
   { label: "Use Cases", href: "/solutions" },
-  { label: "Approach", href: "/why-us" },
   { label: "Build Notes", href: "/blog" },
   { label: "Build With Us", href: "/build-with-us" },
 ];
 
 export const HOME_CONTENT = {
   hero: {
-    line1: "Digital Products",
-    line2: "Built to Scale",
+    line1: "Liberty to Dream.",
+    line2: "Software That Ships.",
     subtitle:
-      "Custom web apps, mobile apps, paid ads, and local SEO crafted by one studio.",
+      "We design and build custom web apps, mobile products, AI workflows, and growth campaigns that turn ideas into measurable revenue.",
     primaryCta: { label: "Plan Your Project", href: "/contact" },
     secondaryCta: { label: "Our Services", href: "/services" },
     videoSrc: "/media/libream-hero.mp4",

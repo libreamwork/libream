@@ -27,14 +27,14 @@ export default function OurLabPage() {
   }
 
   return (
-    <div className="bg-[#060911] text-white">
+    <div className="bg-white text-slate-900">
       <PageHero
         eyebrow={LAB_CONTENT.eyebrow}
         heading={LAB_CONTENT.heading}
         subheading={LAB_CONTENT.subheading}
       />
 
-      <section className="border-b border-white/10 bg-[#080C17] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-slate-50 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-7 md:grid-cols-2">
             {LAB_CONTENT.tools.map((tool, index) => (
@@ -50,9 +50,9 @@ export default function OurLabPage() {
               >
                 <SpotlightCard
                   className="h-full"
-                  innerClassName="bg-[#0D1322] flex flex-col"
+                  innerClassName="bg-white flex flex-col"
                 >
-                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#060911]">
+                  <div className="aspect-[16/9] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
                     <img
                       src={tool.image}
                       alt={tool.imageAlt}
@@ -62,39 +62,39 @@ export default function OurLabPage() {
 
                   <div className="flex flex-1 flex-col p-7">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
+                      <span className="text-xs font-bold uppercase tracking-wider text-cyan-600">
                         {tool.focusArea}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-200">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700">
                         <span className="h-2 w-2 rounded-full libream-gradient" />
                         {tool.badge}
                       </span>
                     </div>
 
-                    <h2 className="mt-3 font-heading text-2xl font-extrabold text-white">
+                    <h2 className="mt-3 font-heading text-2xl font-extrabold text-slate-900">
                       {tool.label}
                     </h2>
-                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-400">
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-500">
                       {tool.summary}
                     </p>
 
-                    <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/10 pt-5">
+                    <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5">
                       {tool.milestones.map((m, i) => (
                         <React.Fragment key={m.label}>
                           <span
                             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
                               m.state === "done"
-                                ? "border border-white/15 bg-white/[0.05] text-white"
+                                ? "border border-slate-200 bg-slate-50 text-slate-700"
                                 : "libream-gradient text-white"
                             }`}
                           >
                             {m.state === "done" && (
-                              <Check className="h-3.5 w-3.5 text-cyan-400" />
+                              <Check className="h-3.5 w-3.5 text-cyan-600" />
                             )}
                             <span>{m.label}</span>
                           </span>
                           {i < tool.milestones.length - 1 && (
-                            <span className="text-xs text-slate-600" aria-hidden="true">
+                            <span className="text-xs text-slate-400" aria-hidden="true">
                               →
                             </span>
                           )}
@@ -109,19 +109,19 @@ export default function OurLabPage() {
         </div>
       </section>
 
-      <section className="bg-[#060911] py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-white/12 bg-[#0D1322] p-7 sm:p-9">
+          <div className="rounded-3xl border border-slate-200 bg-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.18)] p-7 sm:p-9">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div>
-                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-400">
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-600">
                   <Mail className="h-3.5 w-3.5" />
                   <span>Waitlist</span>
                 </p>
-                <h2 className="mt-1.5 font-heading text-2xl font-extrabold text-white">
+                <h2 className="mt-1.5 font-heading text-2xl font-extrabold text-slate-900">
                   {LAB_CONTENT.waitlist.title}
                 </h2>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-slate-500">
                   {LAB_CONTENT.waitlist.subtitle}
                 </p>
               </div>
@@ -133,9 +133,9 @@ export default function OurLabPage() {
                       key="confirmed"
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="flex items-center gap-2.5 rounded-full border border-cyan-400/35 bg-cyan-500/10 px-5 py-3 text-sm font-medium text-white"
+                      className="flex items-center gap-2.5 rounded-full border border-cyan-500/40 bg-cyan-50 px-5 py-3 text-sm font-medium text-slate-900"
                     >
-                      <CheckCircle2 className="h-5 w-5 shrink-0 text-cyan-400" />
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-cyan-600" />
                       <span>Added {email} to early access.</span>
                     </motion.div>
                   ) : (
@@ -157,7 +157,7 @@ export default function OurLabPage() {
                             if (error) setError("");
                           }}
                           placeholder={LAB_CONTENT.waitlist.placeholder}
-                          className="h-11 flex-1 rounded-full border border-white/15 bg-[#060911] px-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                          className="h-11 flex-1 rounded-full border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none"
                         />
                         <button
                           type="submit"
@@ -168,7 +168,7 @@ export default function OurLabPage() {
                         </button>
                       </div>
                       {error && (
-                        <p role="alert" className="text-xs font-medium text-rose-400">
+                        <p role="alert" className="text-xs font-medium text-rose-600">
                           {error}
                         </p>
                       )}

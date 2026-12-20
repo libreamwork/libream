@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Clock, Copy, Mail, MapPin, Phone } from "lucide-react";
 import {
   CONTACT_CONTENT,
   SERVICES_CONTENT,
@@ -30,6 +30,7 @@ function ContactBriefInner() {
   const [email, setEmail] = useState("");
   const [details, setDetails] = useState("");
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -61,44 +62,94 @@ function ContactBriefInner() {
       return;
     }
     setError("");
-    setSubmittedRef(`LIB-REQ-${Math.floor(1000 + Math.random() * 9000)}`);
+    const refId = `LIB-REQ-${Math.floor(1000 + Math.random() * 9000)}`;
+    const subject = encodeURIComponent(
+      `Project Enquiry (${refId}): ${selectedService} — ${name.trim()}`
+    );
+    const body = encodeURIComponent(
+      [
+        `Hi Libream Team,`,
+        ``,
+        `Name: ${name.trim()}`,
+        `Email: ${email.trim()}`,
+        `Service: ${selectedService}`,
+        `Timeline: ${selectedTimeline}`,
+        `Budget: ${selectedBudget}`,
+        ``,
+        `Project Details:`,
+        `${details.trim()}`,
+      ].join("\n")
+    );
+    window.location.href = `mailto:${SITE_META.email}?subject=${subject}&body=${body}`;
+    setSubmittedRef(refId);
+  }
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(SITE_META.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {
+      // Ignore clipboard errors
+    }
   }
 
   const inputBase =
-    "w-full rounded-xl border border-white/15 bg-[#060911] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-500/20";
+    "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-cyan-500/70 focus:outline-none focus:ring-2 focus:ring-cyan-500/20";
 
   return (
-    <div className="bg-[#060911]">
+    <div className="bg-white">
       <PageHero
         eyebrow={CONTACT_CONTENT.eyebrow}
         heading={CONTACT_CONTENT.heading}
         subheading={CONTACT_CONTENT.subheading}
       />
 
-      <section className="bg-[#060911] py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             {/* Left: Clean Dark Project Form */}
-            <div className="rounded-3xl border border-white/10 bg-[#0D1322] p-6 sm:p-8 lg:col-span-8 lg:p-10">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.18)] sm:p-8 lg:col-span-8 lg:p-10">
               {submittedRef ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex items-start gap-4 rounded-2xl border border-cyan-500/35 bg-cyan-500/10 p-7"
                 >
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-cyan-400" />
-                  <div>
-                    <p className="font-mono text-xs font-bold text-cyan-300">
-                      {submittedRef}
-                    </p>
-                    <h2 className="mt-1 font-heading text-2xl font-bold text-white">
-                      Enquiry received. Thank you, {name}.
-                    </h2>
-                    <p className="mt-2 text-sm text-slate-300">
-                      We logged your request for{" "}
-                      <strong className="text-white">{selectedService}</strong>{" "}
-                      and will reply to {email} within 24 hours.
-                    </p>
+                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-cyan-600" />
+                  <div className="space-y-3">
+                    <div>
+                      <p className="font-mono text-xs font-bold text-cyan-700">
+                        {submittedRef}
+                      </p>
+                      <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900">
+                        Email draft ready. Thank you, {name}.
+                      </h2>
+                      <p className="mt-2 text-sm text-slate-600">
+                        We opened your email client pre-filled for{" "}
+                        <strong className="text-slate-900">{SITE_META.email}</strong>{" "}
+                        regarding{" "}
+                        <strong className="text-slate-900">{selectedService}</strong>.
+                        If it didn&apos;t open automatically, copy our email below.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cyan-500/35 bg-white px-4 py-2 text-xs font-semibold text-slate-900 shadow-sm transition-colors hover:bg-slate-900 hover:text-white"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-emerald-500" />
+                          <span>Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Copy {SITE_META.email}</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </motion.div>
               ) : (
@@ -108,7 +159,7 @@ function ContactBriefInner() {
                   className="space-y-6"
                 >
                   <div>
-                    <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                       Service
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -122,8 +173,8 @@ function ContactBriefInner() {
                             onClick={() => setSelectedService(svc.title)}
                             className={`cursor-pointer rounded-full border px-3.5 py-2 text-xs font-semibold transition-all ${
                               isSelected
-                                ? "border-transparent bg-white text-[#060911] shadow-sm"
-                                : "border-white/15 bg-[#060911] text-slate-300 hover:border-white/30 hover:text-white"
+                                ? "border-transparent bg-slate-900 text-white shadow-sm"
+                                : "border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900"
                             }`}
                           >
                             {svc.title}
@@ -135,7 +186,7 @@ function ContactBriefInner() {
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div>
-                      <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                         Timeline
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -150,7 +201,7 @@ function ContactBriefInner() {
                               className={`cursor-pointer rounded-full border px-3.5 py-2 text-xs font-semibold transition-all ${
                                 isSelected
                                   ? "border-transparent libream-gradient text-white"
-                                  : "border-white/15 bg-[#060911] text-slate-300 hover:border-white/30 hover:text-white"
+                                  : "border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900"
                               }`}
                             >
                               {tl}
@@ -161,7 +212,7 @@ function ContactBriefInner() {
                     </div>
 
                     <div>
-                      <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <p className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                         Budget
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -176,7 +227,7 @@ function ContactBriefInner() {
                               className={`cursor-pointer rounded-full border px-3.5 py-2 text-xs font-semibold transition-all ${
                                 isSelected
                                   ? "border-transparent libream-gradient text-white"
-                                  : "border-white/15 bg-[#060911] text-slate-300 hover:border-white/30 hover:text-white"
+                                  : "border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900"
                               }`}
                             >
                               {budget}
@@ -187,11 +238,11 @@ function ContactBriefInner() {
                     </div>
                   </div>
 
-                  <div className="grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
+                  <div className="grid gap-4 border-t border-slate-200 pt-6 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="mb-1.5 block text-xs font-semibold text-slate-200"
+                        className="mb-1.5 block text-xs font-semibold text-slate-700"
                       >
                         Full Name *
                       </label>
@@ -209,7 +260,7 @@ function ContactBriefInner() {
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="mb-1.5 block text-xs font-semibold text-slate-200"
+                        className="mb-1.5 block text-xs font-semibold text-slate-700"
                       >
                         Email *
                       </label>
@@ -228,7 +279,7 @@ function ContactBriefInner() {
                   <div>
                     <label
                       htmlFor="contact-details"
-                      className="mb-1.5 block text-xs font-semibold text-slate-200"
+                      className="mb-1.5 block text-xs font-semibold text-slate-700"
                     >
                       Project Details *
                     </label>
@@ -244,7 +295,7 @@ function ContactBriefInner() {
                   </div>
 
                   {error && (
-                    <p role="alert" className="text-xs font-medium text-rose-400">
+                    <p role="alert" className="text-xs font-medium text-rose-600">
                       {error}
                     </p>
                   )}
@@ -262,34 +313,34 @@ function ContactBriefInner() {
 
             {/* Right: Clean Direct Contact & Studio Photo */}
             <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
-              <div className="rounded-3xl border border-white/10 bg-[#0D1322] p-6">
-                <h2 className="font-heading text-base font-bold text-white">
+              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h2 className="font-heading text-base font-bold text-slate-900">
                   Reach Us Directly
                 </h2>
                 <div className="mt-4 space-y-2.5">
                   <a
                     href={`mailto:${SITE_META.email}`}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#060911] px-4 py-3 text-sm font-medium text-white transition-colors hover:border-cyan-400/50"
+                    className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 transition-colors hover:border-cyan-500/60"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-cyan-400" />
+                    <Mail className="h-4 w-4 shrink-0 text-cyan-600" />
                     <span>{SITE_META.email}</span>
                   </a>
                   {SITE_META.phones.map((phone) => (
                     <a
                       key={phone.href}
                       href={`tel:${phone.href}`}
-                      className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#060911] px-4 py-3 text-sm font-medium text-white transition-colors hover:border-cyan-400/50"
+                      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-900 transition-colors hover:border-cyan-500/60"
                     >
-                      <Phone className="h-4 w-4 shrink-0 text-blue-400" />
+                      <Phone className="h-4 w-4 shrink-0 text-blue-600" />
                       <span>{phone.display}</span>
                     </a>
                   ))}
-                  <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#060911] px-4 py-3 text-sm text-slate-400">
-                    <MapPin className="h-4 w-4 shrink-0 text-blue-400" />
+                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500">
+                    <MapPin className="h-4 w-4 shrink-0 text-blue-600" />
                     <span>{SITE_META.location}</span>
                   </div>
-                  <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#060911] px-4 py-3 text-sm text-slate-400">
-                    <Clock className="h-4 w-4 shrink-0 text-cyan-400" />
+                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500">
+                    <Clock className="h-4 w-4 shrink-0 text-cyan-600" />
                     <span>Replies {SITE_META.responseTime.toLowerCase()}</span>
                   </div>
                 </div>
@@ -311,7 +362,7 @@ export default function ContactPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-24 text-sm text-slate-400">
+        <div className="mx-auto max-w-7xl px-4 py-24 text-sm text-slate-500">
           Loading contact page...
         </div>
       }

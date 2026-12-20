@@ -45,10 +45,10 @@ export default function BuildWithUsPage() {
   }
 
   const inputBase =
-    "w-full rounded-xl border border-white/15 bg-[#060911] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-cyan-400/70 focus:outline-none focus:ring-2 focus:ring-cyan-500/20";
+    "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-cyan-500/70 focus:outline-none focus:ring-2 focus:ring-cyan-500/20";
 
   return (
-    <div className="bg-[#060911]">
+    <div className="bg-white">
       <PageHero
         eyebrow={BUILD_WITH_US_CONTENT.eyebrow}
         heading={BUILD_WITH_US_CONTENT.heading}
@@ -66,7 +66,7 @@ export default function BuildWithUsPage() {
       />
 
       {/* 1. Studio Photos & 3 Short Values */}
-      <section className="border-b border-white/10 bg-[#060911] py-20">
+      <section className="border-b border-slate-200 bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-3">
             {BUILD_WITH_US_CONTENT.photos.map((photo, idx) => (
@@ -81,12 +81,12 @@ export default function BuildWithUsPage() {
               <Reveal3D key={val.title} delay={idx * 0.08}>
                 <SpotlightCard
                   className="h-full"
-                  innerClassName="bg-[#0D1322] p-6"
+                  innerClassName="bg-white p-6"
                 >
-                  <h2 className="font-heading text-lg font-bold text-white">
+                  <h2 className="font-heading text-lg font-bold text-slate-900">
                     {val.title}
                   </h2>
-                  <p className="mt-1.5 text-sm text-slate-400">{val.detail}</p>
+                  <p className="mt-1.5 text-sm text-slate-500">{val.detail}</p>
                 </SpotlightCard>
               </Reveal3D>
             ))}
@@ -95,7 +95,7 @@ export default function BuildWithUsPage() {
       </section>
 
       {/* 2. Compact Single-Line Open Areas Directory */}
-      <section className="border-b border-white/10 bg-[#0A0F1D] py-20">
+      <section className="border-b border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             number="01"
@@ -103,17 +103,17 @@ export default function BuildWithUsPage() {
             heading="Opportunities at Libream"
           />
 
-          <div className="mt-10 divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/10 bg-[#0D1322]">
+          <div className="mt-10 divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
             {BUILD_WITH_US_CONTENT.openAreas.map((area) => (
               <div
                 key={area.id}
-                className="flex flex-col justify-between gap-4 px-6 py-5 transition-colors hover:bg-white/[0.03] sm:flex-row sm:items-center sm:px-8"
+                className="flex flex-col justify-between gap-4 px-6 py-5 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:px-8"
               >
                 <div>
-                  <h3 className="font-heading text-lg font-bold text-white">
+                  <h3 className="font-heading text-lg font-bold text-slate-900">
                     {area.title}
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-500">
                     {area.department} • {area.type} • {area.location}
                   </p>
                 </div>
@@ -121,10 +121,10 @@ export default function BuildWithUsPage() {
                 <button
                   type="button"
                   onClick={() => scrollToApplication(area.title)}
-                  className="group inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10"
+                  className="group inline-flex w-fit shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-900 transition-colors hover:border-cyan-500/60 hover:bg-slate-100"
                 >
                   <span>Apply</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-cyan-400 transition-transform duration-200 group-hover:translate-x-1" />
+                  <ArrowRight className="h-3.5 w-3.5 text-cyan-600 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
               </div>
             ))}
@@ -135,14 +135,14 @@ export default function BuildWithUsPage() {
       {/* 3. Clean General Application Form */}
       <section
         id="career-application"
-        className="scroll-mt-24 bg-[#060911] py-20 sm:py-24"
+        className="scroll-mt-24 bg-white py-20 sm:py-24"
       >
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-white/10 bg-[#0D1322] p-7 sm:p-10">
-            <h2 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+          <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.18)] sm:p-10">
+            <h2 className="font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl">
               Apply to Join Libream
             </h2>
-            <p className="mt-1.5 text-sm text-slate-400">
+            <p className="mt-1.5 text-sm text-slate-500">
               Share your details and links to your work. Every application is reviewed directly by our team.
             </p>
 
@@ -152,15 +152,15 @@ export default function BuildWithUsPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="mt-7 flex items-start gap-3.5 rounded-2xl border border-cyan-500/35 bg-cyan-500/10 p-6"
               >
-                <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-cyan-400" />
+                <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-cyan-600" />
                 <div>
-                  <p className="font-mono text-xs font-bold text-cyan-300">
+                  <p className="font-mono text-xs font-bold text-cyan-700">
                     {submittedRef}
                   </p>
-                  <h3 className="mt-1 font-heading text-lg font-bold text-white">
+                  <h3 className="mt-1 font-heading text-lg font-bold text-slate-900">
                     Application received. Thank you, {fullName}.
                   </h3>
-                  <p className="mt-1 text-sm text-slate-300">
+                  <p className="mt-1 text-sm text-slate-600">
                     We will review your links and reply to {email}.
                   </p>
                 </div>
@@ -175,7 +175,7 @@ export default function BuildWithUsPage() {
                   <div>
                     <label
                       htmlFor="career-name"
-                      className="mb-1.5 block text-xs font-semibold text-slate-200"
+                      className="mb-1.5 block text-xs font-semibold text-slate-700"
                     >
                       Full Name *
                     </label>
@@ -192,7 +192,7 @@ export default function BuildWithUsPage() {
                   <div>
                     <label
                       htmlFor="career-email"
-                      className="mb-1.5 block text-xs font-semibold text-slate-200"
+                      className="mb-1.5 block text-xs font-semibold text-slate-700"
                     >
                       Email *
                     </label>
@@ -212,7 +212,7 @@ export default function BuildWithUsPage() {
                   <div>
                     <label
                       htmlFor="career-phone"
-                      className="mb-1.5 block text-xs font-semibold text-slate-200"
+                      className="mb-1.5 block text-xs font-semibold text-slate-700"
                     >
                       Phone / WhatsApp (Optional)
                     </label>
@@ -228,7 +228,7 @@ export default function BuildWithUsPage() {
                   <div>
                     <label
                       htmlFor="career-area"
-                      className="mb-1.5 block text-xs font-semibold text-slate-200"
+                      className="mb-1.5 block text-xs font-semibold text-slate-700"
                     >
                       Area of Interest (Optional)
                     </label>
@@ -256,7 +256,7 @@ export default function BuildWithUsPage() {
                   <div>
                     <label
                       htmlFor="career-portfolio"
-                      className="mb-1.5 block text-xs font-semibold text-slate-200"
+                      className="mb-1.5 block text-xs font-semibold text-slate-700"
                     >
                       Portfolio, GitHub, or Resume URL
                     </label>
@@ -272,7 +272,7 @@ export default function BuildWithUsPage() {
                   <div>
                     <label
                       htmlFor="career-linkedin"
-                      className="mb-1.5 block text-xs font-semibold text-slate-200"
+                      className="mb-1.5 block text-xs font-semibold text-slate-700"
                     >
                       LinkedIn (Optional)
                     </label>
@@ -290,7 +290,7 @@ export default function BuildWithUsPage() {
                 <div>
                   <label
                     htmlFor="career-about"
-                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
                   >
                     Tell us about your work *
                   </label>
@@ -306,7 +306,7 @@ export default function BuildWithUsPage() {
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-xs font-medium text-rose-400">
+                  <p role="alert" className="text-xs font-medium text-rose-600">
                     {error}
                   </p>
                 )}

@@ -16,7 +16,7 @@ import {
 
 export default function WhyUsPage() {
   return (
-    <div className="bg-[#060911] text-white">
+    <div className="bg-white text-slate-900">
       <PageHero
         eyebrow={WHY_US_CONTENT.eyebrow}
         heading={WHY_US_CONTENT.heading}
@@ -33,7 +33,7 @@ export default function WhyUsPage() {
       />
 
       {/* 1. Glowing 5-Stage Track */}
-      <section className="border-b border-white/10 bg-[#080C17] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-slate-50 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             number="01"
@@ -59,7 +59,7 @@ export default function WhyUsPage() {
                 y1="6"
                 x2="1000"
                 y2="6"
-                stroke="rgba(255,255,255,0.12)"
+                stroke="rgba(15,23,42,0.1)"
                 strokeWidth="5"
                 strokeLinecap="round"
               />
@@ -92,14 +92,14 @@ export default function WhyUsPage() {
                   }}
                   className="flex items-start gap-4 md:flex-col md:items-center md:text-center"
                 >
-                  <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full libream-gradient font-mono text-xs font-bold text-white shadow-[0_0_24px_-4px_rgba(6,182,212,0.8)] ring-4 ring-[#080C17]">
+                  <div className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full libream-gradient font-mono text-xs font-bold text-white shadow-[0_0_24px_-4px_rgba(6,182,212,0.8)] ring-4 ring-slate-50">
                     {stage.number}
                   </div>
                   <div className="md:mt-3">
-                    <h3 className="font-heading text-base font-bold text-white">
+                    <h3 className="font-heading text-base font-bold text-slate-900">
                       {stage.title}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-slate-500">
                       {stage.summary}
                     </p>
                   </div>
@@ -111,7 +111,7 @@ export default function WhyUsPage() {
       </section>
 
       {/* 2. Dark 2x2 Standards Grid */}
-      <section className="border-b border-white/10 bg-[#060911] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             number="02"
@@ -124,15 +124,15 @@ export default function WhyUsPage() {
               <Reveal3D key={pillar.id} delay={idx * 0.07}>
                 <SpotlightCard
                   className="h-full"
-                  innerClassName="bg-[#0D1322] p-7 sm:p-8"
+                  innerClassName="bg-white p-7 sm:p-8"
                 >
                   <span className="font-mono text-xs font-bold libream-gradient-text">
                     {pillar.number}
                   </span>
-                  <h3 className="mt-3 font-heading text-xl font-extrabold text-white">
+                  <h3 className="mt-3 font-heading text-xl font-extrabold text-slate-900">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400 sm:text-base">
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-500 sm:text-base">
                     {pillar.summary}
                   </p>
                 </SpotlightCard>
@@ -142,7 +142,7 @@ export default function WhyUsPage() {
         </div>
       </section>
 
-      <section className="bg-[#080C17] py-20 sm:py-24">
+      <section className="bg-slate-50 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
             {WHY_US_CONTENT.craftPhotos.map((photo, idx) => (

@@ -57,7 +57,7 @@ export function SectionHeading({
       className={isCenter ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}
     >
       <div
-        className={`mb-4 inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-slate-200 backdrop-blur-md ${
+        className={`mb-4 inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold tracking-wide text-slate-700 shadow-sm backdrop-blur-md ${
           isCenter ? "justify-center" : ""
         }`}
       >
@@ -66,10 +66,10 @@ export function SectionHeading({
             <span className="font-mono text-[11px] font-bold libream-gradient-text">
               {number}
             </span>
-            <span className="h-3 w-[1px] bg-white/15" aria-hidden="true" />
+            <span className="h-3 w-[1px] bg-slate-300" aria-hidden="true" />
           </>
         )}
-        <span className="uppercase tracking-[0.1em] text-slate-300">
+        <span className="uppercase tracking-[0.1em] text-slate-600">
           {label}
         </span>
       </div>
@@ -80,7 +80,7 @@ export function SectionHeading({
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.65, delay: 0.06, ease: LIBREAM_EASE }}
-          className="font-heading text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.8rem] lg:leading-[1.1]"
+          className="font-heading text-3xl font-extrabold tracking-[-0.03em] text-slate-900 sm:text-4xl lg:text-[2.8rem] lg:leading-[1.1]"
         >
           {heading}
         </motion.h2>
@@ -92,7 +92,7 @@ export function SectionHeading({
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.6, delay: 0.14, ease: LIBREAM_EASE }}
-          className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg"
+          className="mt-4 text-base leading-relaxed text-slate-500 sm:text-lg"
         >
           {subheading}
         </motion.p>
@@ -117,20 +117,20 @@ export function PageHero({
   const words = heading.split(" ");
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-[#060911]">
+    <section className="relative overflow-hidden border-b border-slate-200 bg-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 libream-grid-bg opacity-45 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_75%)]"
+        className="pointer-events-none absolute inset-0 libream-grid-bg opacity-35 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_75%)]"
       />
       <motion.div
         aria-hidden="true"
         animate={{ opacity: [0.3, 0.5, 0.3], scale: [1, 1.08, 1] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-24 right-[10%] h-72 w-72 rounded-full bg-cyan-500/18 blur-[110px]"
+        className="pointer-events-none absolute -top-24 right-[10%] h-72 w-72 rounded-full bg-cyan-400/15 blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-[8%] h-64 w-64 rounded-full bg-blue-600/15 blur-[110px]"
+        className="pointer-events-none absolute -bottom-24 left-[8%] h-64 w-64 rounded-full bg-blue-500/10 blur-[110px]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 sm:pb-18 sm:pt-20 lg:px-8">
@@ -140,13 +140,13 @@ export function PageHero({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: LIBREAM_EASE }}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-slate-300"
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-slate-600 shadow-sm"
             >
               <span className="h-2 w-2 rounded-full libream-gradient" />
               <span>{eyebrow}</span>
             </motion.div>
 
-            <h1 className="font-heading text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+            <h1 className="font-heading text-4xl font-extrabold tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
               {words.map((word, idx) => (
                 <span
                   key={`${word}-${idx}`}
@@ -173,7 +173,7 @@ export function PageHero({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.22, ease: LIBREAM_EASE }}
-              className="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg"
+              className="mt-5 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg"
             >
               {subheading}
             </motion.p>
@@ -250,7 +250,7 @@ export function SpotlightCard({
   const [hovered, setHovered] = useState(false);
 
   const spotlightBorder = useMotionTemplate`radial-gradient(300px circle at ${mouseX}px ${mouseY}px, rgba(34, 211, 238, 0.85), rgba(37, 99, 235, 0.55) 45%, transparent 78%)`;
-  const spotlightFill = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(6, 182, 212, 0.14), rgba(37, 99, 235, 0.06) 50%, transparent 80%)`;
+  const spotlightFill = useMotionTemplate`radial-gradient(360px circle at ${mouseX}px ${mouseY}px, rgba(6, 182, 212, 0.08), rgba(37, 99, 235, 0.04) 50%, transparent 80%)`;
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     if (!cardRef.current) return;
@@ -294,15 +294,15 @@ export function SpotlightCard({
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
       className={`group relative rounded-2xl p-[1px] transition-shadow duration-300 ${
         active
-          ? "shadow-[0_24px_60px_-24px_rgba(6,182,212,0.35)]"
-          : "hover:shadow-[0_24px_60px_-24px_rgba(6,182,212,0.22)]"
+          ? "shadow-[0_24px_60px_-24px_rgba(6,182,212,0.3)]"
+          : "shadow-[0_10px_30px_-12px_rgba(15,23,42,0.18)] hover:shadow-[0_24px_60px_-24px_rgba(6,182,212,0.25)]"
       } ${className}`}
       {...rest}
     >
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 rounded-2xl transition-colors duration-300 ${
-          active ? "libream-gradient opacity-85" : "bg-white/10"
+          active ? "libream-gradient opacity-85" : "bg-slate-200"
         }`}
       />
 
@@ -316,7 +316,7 @@ export function SpotlightCard({
       />
 
       <div
-        className={`relative h-full w-full overflow-hidden rounded-[15px] bg-[#0D1322] ${innerClassName}`}
+        className={`relative h-full w-full overflow-hidden rounded-[15px] bg-white ${innerClassName}`}
       >
         <motion.div
           aria-hidden="true"
@@ -373,10 +373,10 @@ export function WorkplacePhotoFrame({
       style={{ rotateX, rotateY, transformPerspective: 1000 }}
       whileHover={{ y: -5 }}
       transition={{ type: "spring", stiffness: 280, damping: 24 }}
-      className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0D1322] p-1.5 shadow-[0_24px_60px_-26px_rgba(0,0,0,0.85)]"
+      className="group overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.18)]"
     >
       <div
-        className={`relative ${aspectClass} overflow-hidden rounded-xl bg-[#060911]`}
+        className={`relative ${aspectClass} overflow-hidden rounded-xl bg-slate-100`}
       >
         <motion.img
           src={src}
@@ -387,7 +387,7 @@ export function WorkplacePhotoFrame({
         />
       </div>
       {caption && (
-        <figcaption className="px-3 pb-2 pt-3 text-xs leading-relaxed text-slate-400">
+        <figcaption className="px-3 pb-2 pt-3 text-xs leading-relaxed text-slate-500">
           {caption}
         </figcaption>
       )}

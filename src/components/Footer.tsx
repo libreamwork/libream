@@ -41,29 +41,37 @@ export function Footer() {
   );
 
   return (
-    <footer className="border-t border-white/10 bg-[#05080F]">
-      {/* Top Action Strip */}
-      <div className="border-b border-white/10 bg-[#090E1B]">
+    <footer className="relative overflow-hidden border-t border-[#E8DFD5] bg-[#1F1A17] text-[#E8DFD5]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-32 h-72 w-72 rounded-full bg-[#D95D39]/14 blur-[120px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-[#B84727]/14 blur-[120px]"
+      />
+
+      <div className="relative z-10 bg-white text-[#1F1A17]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="max-w-xl">
-            <h2 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+            <h2 className="font-heading text-2xl font-extrabold text-[#1F1A17] sm:text-3xl">
               Ready to build or grow?
             </h2>
-            <p className="mt-1.5 text-sm text-slate-400">
+            <p className="mt-1.5 text-sm text-[#5C2E1E]/80">
               Share your goal and get a clear plan within 24 hours.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full libream-gradient px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_32px_-8px_rgba(6,182,212,0.7)] transition-transform hover:scale-[1.03]"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#C85332] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#9E3B1E]"
             >
               <span>Plan Your Project</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
             <Link
               href="/our-lab"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/40"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E8DFD5] bg-white px-5 py-3.5 text-sm font-semibold text-[#1F1A17] transition-colors hover:border-[#C85332] hover:text-[#C85332]"
             >
               <span>Our Lab</span>
             </Link>
@@ -71,30 +79,32 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Main Expanded Organized Multi-Column Directory */}
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-          {/* Column 1: Brand & Official Contacts */}
           <div className="lg:col-span-4">
-            <Link href="/" aria-label="Libream home" className="inline-block">
+            <Link
+              href="/"
+              aria-label="Libream home"
+              className="inline-flex items-center"
+            >
               <img
-                src={SITE_META.logoSrc}
+                src="/images/newlogo-footer.png"
                 alt="Libream"
-                style={{ height: 36, width: "auto" }}
-                className="h-9 w-auto object-contain"
+                style={{ height: 42, width: "auto" }}
+                className="h-[42px] w-auto object-contain"
               />
             </Link>
 
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#E8DFD5]/75">
               {SITE_META.tagline}
             </p>
 
-            <div className="mt-6 space-y-2.5 text-sm text-slate-400">
+            <div className="mt-6 space-y-2.5 text-sm text-[#E8DFD5]">
               <a
                 href={`mailto:${SITE_META.email}`}
-                className="flex items-center gap-2.5 font-medium text-slate-200 transition-colors hover:text-cyan-400"
+                className="flex items-center gap-2.5 font-medium text-[#F9F6F0] transition-colors hover:text-[#D95D39]"
               >
-                <Mail className="h-4 w-4 shrink-0 text-cyan-400" />
+                <Mail className="h-4 w-4 shrink-0 text-[#D95D39]" />
                 <span>{SITE_META.email}</span>
               </a>
 
@@ -102,19 +112,19 @@ export function Footer() {
                 <a
                   key={phone.href}
                   href={`tel:${phone.href}`}
-                  className="flex items-center gap-2.5 font-medium text-slate-200 transition-colors hover:text-cyan-400"
+                  className="flex items-center gap-2.5 font-mono-label font-medium text-[#F9F6F0] transition-colors hover:text-[#D95D39]"
                 >
-                  <Phone className="h-4 w-4 shrink-0 text-blue-400" />
+                  <Phone className="h-4 w-4 shrink-0 text-[#D95D39]" />
                   <span>{phone.display}</span>
                 </a>
               ))}
 
-              <p className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-blue-400" />
+              <p className="flex items-center gap-2.5 text-[#E8DFD5]/70">
+                <MapPin className="h-4 w-4 shrink-0 text-[#D95D39]" />
                 <span>{SITE_META.location}</span>
               </p>
-              <p className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-cyan-400" />
+              <p className="flex items-center gap-2.5 text-[#E8DFD5]/70">
+                <Clock className="h-4 w-4 shrink-0 text-[#D95D39]" />
                 <span>Replies {SITE_META.responseTime.toLowerCase()}</span>
               </p>
             </div>
@@ -127,7 +137,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/[0.04] text-slate-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/60 hover:text-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#E8DFD5] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D95D39] hover:text-white"
                 >
                   <SocialIcon kind={social.icon} />
                 </a>
@@ -135,9 +145,8 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Company */}
           <div className="lg:col-span-2">
-            <h3 className="font-heading text-xs font-bold uppercase tracking-[0.12em] text-white">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-[0.12em] text-[#F9F6F0]">
               Company
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
@@ -145,13 +154,12 @@ export function Footer() {
                 { label: "Home", href: "/" },
                 { label: "Our Lab", href: "/our-lab" },
                 { label: "Use Cases", href: "/solutions" },
-                { label: "Approach", href: "/why-us" },
                 { label: "Build With Us", href: "/build-with-us" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="text-[#E8DFD5]/70 transition-colors hover:text-[#F9F6F0]"
                   >
                     {item.label}
                   </Link>
@@ -160,9 +168,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Software & Apps */}
           <div className="lg:col-span-3">
-            <h3 className="font-heading text-xs font-bold uppercase tracking-[0.12em] text-white">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-[0.12em] text-[#F9F6F0]">
               Software &amp; Apps
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
@@ -170,7 +177,7 @@ export function Footer() {
                 <li key={svc.id}>
                   <Link
                     href={`/services?selected=${svc.id}`}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="text-[#E8DFD5]/70 transition-colors hover:text-[#F9F6F0]"
                   >
                     {svc.title}
                   </Link>
@@ -179,9 +186,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Growth & Resources */}
           <div className="lg:col-span-3">
-            <h3 className="font-heading text-xs font-bold uppercase tracking-[0.12em] text-white">
+            <h3 className="font-heading text-xs font-bold uppercase tracking-[0.12em] text-[#F9F6F0]">
               Growth &amp; Resources
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
@@ -189,7 +195,7 @@ export function Footer() {
                 <li key={svc.id}>
                   <Link
                     href={`/services?selected=${svc.id}`}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="text-[#E8DFD5]/70 transition-colors hover:text-[#F9F6F0]"
                   >
                     {svc.title}
                   </Link>
@@ -198,7 +204,7 @@ export function Footer() {
               <li className="border-t border-white/10 pt-3">
                 <Link
                   href="/blog"
-                  className="font-medium text-white transition-colors hover:text-cyan-400"
+                  className="font-medium text-[#F9F6F0] transition-colors hover:text-[#D95D39]"
                 >
                   Build Notes
                 </Link>
@@ -206,7 +212,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="font-medium text-white transition-colors hover:text-cyan-400"
+                  className="font-medium text-[#F9F6F0] transition-colors hover:text-[#D95D39]"
                 >
                   Contact
                 </Link>
@@ -216,26 +222,17 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10 bg-[#04060B]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+      <div className="relative z-10 border-t border-white/10 bg-[#161210]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-[#E8DFD5]/70 sm:flex-row sm:px-6 lg:px-8">
           <p>{SITE_META.copyright}</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <a href="/sitemap.xml" className="transition-colors hover:text-white">
-              Sitemap
-            </a>
-            <a href="/robots.txt" className="transition-colors hover:text-white">
-              Robots
-            </a>
-            <button
-              type="button"
-              onClick={openCookieSettings}
-              className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-slate-300 transition-colors hover:text-cyan-400"
-            >
-              <Cookie className="h-3.5 w-3.5 text-cyan-400" />
-              <span>Cookie Preferences</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={openCookieSettings}
+            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[#F9F6F0] transition-colors hover:text-[#D95D39]"
+          >
+            <Cookie className="h-3.5 w-3.5 text-[#D95D39]" />
+            <span>Cookie Preferences</span>
+          </button>
         </div>
       </div>
     </footer>

@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import { SITE_META } from "@/data/libream";
 import { SiteShell } from "@/components/SiteShell";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -45,11 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable} dark`}
-    >
-      <body className="bg-[#060911] text-[#F8FAFC] antialiased selection:bg-cyan-500/30">
+    <html lang="en" className={outfit.variable}>
+      <body className="bg-[#F9F6F0] font-sans text-[#1F1A17] antialiased selection:bg-[#C85332]/20 selection:text-[#1F1A17]">
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

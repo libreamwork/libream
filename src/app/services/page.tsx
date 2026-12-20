@@ -112,7 +112,7 @@ function ServicesExplorerInner() {
   }, [selectedModuleIds]);
 
   return (
-    <div className="bg-[#060911] text-white">
+    <div className="bg-white text-slate-900">
       <PageHero
         eyebrow={SERVICES_CONTENT.eyebrow}
         heading={SERVICES_CONTENT.heading}
@@ -120,13 +120,13 @@ function ServicesExplorerInner() {
       />
 
       {/* 1. Interactive 10-Service Explorer */}
-      <section className="border-b border-white/10 bg-[#080C17] py-20 sm:py-24">
+      <section className="border-b border-slate-200 bg-slate-50 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div
               role="tablist"
               aria-label="Filter services by category"
-              className="inline-flex flex-wrap gap-1 rounded-full border border-white/12 bg-[#0D1322] p-1.5"
+              className="inline-flex flex-wrap gap-1 rounded-full border border-slate-200 bg-white p-1.5 shadow-sm"
             >
               {(["All", "Software & Apps", "Growth & Marketing"] as const).map(
                 (group) => {
@@ -140,8 +140,8 @@ function ServicesExplorerInner() {
                       onClick={() => handleGroupChange(group)}
                       className={`relative cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                         isSelected
-                          ? "text-[#060911]"
-                          : "text-slate-300 hover:text-white"
+                          ? "text-white"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
                       {isSelected && (
@@ -152,7 +152,7 @@ function ServicesExplorerInner() {
                             stiffness: 380,
                             damping: 30,
                           }}
-                          className="absolute inset-0 rounded-full bg-white"
+                          className="absolute inset-0 rounded-full bg-slate-900"
                         />
                       )}
                       <span className="relative z-10">{group}</span>
@@ -164,7 +164,7 @@ function ServicesExplorerInner() {
 
             <a
               href="#project-estimator"
-              className="text-sm font-semibold text-cyan-400 hover:text-cyan-300"
+              className="text-sm font-semibold text-cyan-600 hover:text-cyan-700"
             >
               Jump to Estimator ↓
             </a>
@@ -190,8 +190,8 @@ function ServicesExplorerInner() {
                     whileHover={{ x: 4 }}
                     className={`group relative flex w-full cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-colors ${
                       isSelected
-                        ? "border-cyan-400/50 bg-[#0D1322] shadow-[0_14px_34px_-18px_rgba(6,182,212,0.45)]"
-                        : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-[#0D1322]"
+                        ? "border-cyan-500/60 bg-white shadow-[0_14px_34px_-18px_rgba(6,182,212,0.35)]"
+                        : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
                     }`}
                   >
                     {isSelected && (
@@ -213,15 +213,15 @@ function ServicesExplorerInner() {
                       >
                         {service.number}
                       </span>
-                      <span className="truncate font-heading text-sm font-bold text-white">
+                      <span className="truncate font-heading text-sm font-bold text-slate-900">
                         {service.title}
                       </span>
                     </div>
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
                         service.group === "Growth & Marketing"
-                          ? "bg-blue-500/15 text-blue-300"
-                          : "bg-cyan-500/15 text-cyan-300"
+                          ? "bg-blue-500/10 text-blue-700"
+                          : "bg-cyan-500/10 text-cyan-700"
                       }`}
                     >
                       {service.group === "Growth & Marketing"
@@ -235,7 +235,7 @@ function ServicesExplorerInner() {
 
             {/* Dark Detail Panel */}
             <div className="lg:sticky lg:top-28 lg:col-span-7">
-              <div className="overflow-hidden rounded-3xl border border-white/12 bg-[#0D1322] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)]">
+              <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.18)]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.id}
@@ -244,7 +244,7 @@ function ServicesExplorerInner() {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.28, ease: LIBREAM_EASE }}
                   >
-                    <div className="aspect-[16/8] w-full overflow-hidden border-b border-white/10 bg-[#060911]">
+                    <div className="aspect-[16/8] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
                       <motion.img
                         src={activeService.image}
                         alt={activeService.imageAlt}
@@ -256,20 +256,20 @@ function ServicesExplorerInner() {
 
                     <div className="p-6 sm:p-8">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h2 className="font-heading text-2xl font-extrabold text-white">
+                        <h2 className="font-heading text-2xl font-extrabold text-slate-900">
                           {activeService.title}
                         </h2>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-slate-300">
-                          <Clock className="h-3.5 w-3.5 text-cyan-400" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">
+                          <Clock className="h-3.5 w-3.5 text-cyan-600" />
                           {activeService.typicalTimeline}
                         </span>
                       </div>
 
-                      <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+                      <p className="mt-3 text-sm leading-relaxed text-slate-500 sm:text-base">
                         {activeService.summary}
                       </p>
 
-                      <div className="mt-6 inline-flex rounded-full border border-white/12 bg-[#060911] p-1">
+                      <div className="mt-6 inline-flex rounded-full border border-slate-200 bg-slate-100 p-1">
                         {(["outcomes", "how"] as const).map((tab) => {
                           const isTab = detailTab === tab;
                           return (
@@ -279,8 +279,8 @@ function ServicesExplorerInner() {
                               onClick={() => setDetailTab(tab)}
                               className={`relative cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                                 isTab
-                                  ? "text-[#060911]"
-                                  : "text-slate-400 hover:text-white"
+                                  ? "text-white"
+                                  : "text-slate-500 hover:text-slate-900"
                               }`}
                             >
                               {isTab && (
@@ -291,7 +291,7 @@ function ServicesExplorerInner() {
                                     stiffness: 380,
                                     damping: 30,
                                   }}
-                                  className="absolute inset-0 rounded-full bg-white"
+                                  className="absolute inset-0 rounded-full bg-slate-900"
                                 />
                               )}
                               <span className="relative z-10">
@@ -310,9 +310,9 @@ function ServicesExplorerInner() {
                             {activeService.deliverables.map((item) => (
                               <li
                                 key={item}
-                                className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3 text-xs font-medium text-slate-200 sm:text-[13px]"
+                                className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs font-medium text-slate-700 sm:text-[13px]"
                               >
-                                <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400" />
+                                <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-600" />
                                 <span>{item}</span>
                               </li>
                             ))}
@@ -322,12 +322,12 @@ function ServicesExplorerInner() {
                             {activeService.howWeDoIt.map((layer) => (
                               <div
                                 key={layer.layer}
-                                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs"
+                                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs"
                               >
-                                <span className="font-bold text-cyan-400">
+                                <span className="font-bold text-cyan-600">
                                   {layer.layer}
                                 </span>
-                                <span className="font-medium text-white">
+                                <span className="font-medium text-slate-900">
                                   {layer.tools}
                                 </span>
                               </div>
@@ -336,7 +336,7 @@ function ServicesExplorerInner() {
                         )}
                       </div>
 
-                      <div className="mt-7 border-t border-white/10 pt-6">
+                      <div className="mt-7 border-t border-slate-200 pt-6">
                         <Link
                           href={`/contact?service=${encodeURIComponent(
                             activeService.title
@@ -359,7 +359,7 @@ function ServicesExplorerInner() {
       {/* 2. Quick Estimator */}
       <section
         id="project-estimator"
-        className="scroll-mt-24 bg-[#060911] py-20 sm:py-24"
+        className="scroll-mt-24 bg-white py-20 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -384,15 +384,15 @@ function ServicesExplorerInner() {
                       aria-pressed={isOn}
                       className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-4 text-left transition-all ${
                         isOn
-                          ? "border-cyan-400/60 bg-cyan-500/10"
-                          : "border-white/10 bg-[#0D1322] hover:border-white/25"
+                          ? "border-cyan-500/60 bg-cyan-50"
+                          : "border-slate-200 bg-white shadow-sm hover:border-slate-300"
                       }`}
                     >
                       <div>
-                        <p className="font-heading text-sm font-bold text-white">
+                        <p className="font-heading text-sm font-bold text-slate-900">
                           {mod.label}
                         </p>
-                        <p className="mt-0.5 text-[11px] font-medium text-slate-400">
+                        <p className="mt-0.5 text-[11px] font-medium text-slate-500">
                           {mod.group} • +{mod.weeksMin}
                           {mod.weeksMax > mod.weeksMin ? `–${mod.weeksMax}` : ""}{" "}
                           wk
@@ -402,7 +402,7 @@ function ServicesExplorerInner() {
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                           isOn
                             ? "border-transparent libream-gradient text-white"
-                            : "border-white/25 bg-transparent text-transparent"
+                            : "border-slate-300 bg-transparent text-transparent"
                         }`}
                       >
                         <Check className="h-3 w-3" />
@@ -412,15 +412,15 @@ function ServicesExplorerInner() {
                 })}
               </div>
 
-              <div className="rounded-3xl border border-white/12 bg-[#0D1322] p-7 lg:col-span-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <div className="rounded-3xl border border-slate-200 bg-white shadow-[0_10px_30px_-12px_rgba(15,23,42,0.18)] p-7 lg:col-span-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Estimated Timeline
                 </p>
-                <p className="mt-1 font-heading text-3xl font-extrabold text-white">
+                <p className="mt-1 font-heading text-3xl font-extrabold text-slate-900">
                   <RollingNumber value={estimate.minWeeks} />–
                   <RollingNumber value={estimate.maxWeeks} /> Weeks
                 </p>
-                <p className="mt-2 text-xs text-slate-400">
+                <p className="mt-2 text-xs text-slate-500">
                   {estimate.chosen.length} item
                   {estimate.chosen.length === 1 ? "" : "s"} selected •{" "}
                   {estimate.recommendedTimeline}
@@ -446,7 +446,7 @@ export default function ServicesPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-24 text-sm text-slate-400">
+        <div className="mx-auto max-w-7xl px-4 py-24 text-sm text-slate-500">
           Loading services...
         </div>
       }
