@@ -29,4 +29,4 @@ Page views alone do not pay the bills. By connecting Google Analytics and simple
 
 ## Conclusion
 
-Local SEO compounds month after month. Unlike ads that stop the day you pause spending, strong Google Search and Maps visibility keeps bringing warm local customers straight to your door. Explore our [SEO & Local Search service](/services) or [reach out to our team](/contact) to review your current Google visibility.
+Local SEO compounds month after month. Unlike ads that stop the day you pause spending, strong Google Search and Maps visibility keeps bringing warm local customers straight to your door. Explore our [SEO & Local Search service](/our-services) or [reach out to our team](/contact) to review your current Google visibility.

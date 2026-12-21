@@ -153,7 +153,8 @@ export function Footer() {
               {[
                 { label: "Home", href: "/" },
                 { label: "Our Lab", href: "/our-lab" },
-                { label: "Use Cases", href: "/solutions" },
+                { label: "Our Services", href: "/our-services" },
+                { label: "Use Cases", href: "/use-cases" },
                 { label: "Build With Us", href: "/build-with-us" },
               ].map((item) => (
                 <li key={item.href}>
@@ -176,7 +177,7 @@ export function Footer() {
               {softwareServices.map((svc) => (
                 <li key={svc.id}>
                   <Link
-                    href={`/services?selected=${svc.id}`}
+                    href={`/our-services?selected=${svc.id}`}
                     className="text-[#E8DFD5]/70 transition-colors hover:text-[#F9F6F0]"
                   >
                     {svc.title}
@@ -194,7 +195,7 @@ export function Footer() {
               {growthServices.map((svc) => (
                 <li key={svc.id}>
                   <Link
-                    href={`/services?selected=${svc.id}`}
+                    href={`/our-services?selected=${svc.id}`}
                     className="text-[#E8DFD5]/70 transition-colors hover:text-[#F9F6F0]"
                   >
                     {svc.title}
@@ -203,7 +204,7 @@ export function Footer() {
               ))}
               <li className="border-t border-white/10 pt-3">
                 <Link
-                  href="/blog"
+                  href="/build-notes"
                   className="font-medium text-[#F9F6F0] transition-colors hover:text-[#D95D39]"
                 >
                   Build Notes

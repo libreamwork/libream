@@ -18,7 +18,6 @@ import {
   ChevronRight,
   Clock,
   Copy,
-  FlaskConical,
   Mail,
   MapPin,
   Phone,
@@ -46,29 +45,29 @@ const HOVER_SHOWCASE_ROWS = [
     num: "01",
     title: "Software & Mobile Apps",
     meta: "Web Apps • Portals • iOS & Android • AI",
-    href: "/services?group=software",
-    image: "/images/team-collab.jpg",
+    href: "/our-services?group=software",
+    image: "/images/dev-coding.jpg",
   },
   {
     num: "02",
     title: "Paid Ads & Lead Generation",
     meta: "Meta • Google Search • LinkedIn",
-    href: "/services?selected=performance-marketing-paid-ads",
-    image: "/images/topic-digital-marketing.jpg",
+    href: "/our-services?selected=performance-marketing-paid-ads",
+    image: "/images/business-analytics-team.jpg",
   },
   {
     num: "03",
     title: "SEO & Google Business Maps",
     meta: "Local Ranking • Fast Mobile Pages",
-    href: "/services?selected=seo-local-search",
+    href: "/our-services?selected=seo-local-search",
     image: "/images/topic-seo-maps.jpg",
   },
   {
     num: "04",
     title: "Landing Pages & ROI Tracking",
     meta: "Meta Pixel • GA4 • Conversion Lift",
-    href: "/services?selected=analytics-lead-tracking",
-    image: "/images/topic-analytics-roi.jpg",
+    href: "/our-services?selected=analytics-lead-tracking",
+    image: "/images/campaign-analytics.jpg",
   },
 ];
 
@@ -281,10 +280,10 @@ function LibreamPracticeCard() {
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8DFD5] pt-4">
               <div className="flex flex-wrap items-center gap-2">
                 {[
-                  { label: "Services", href: "/services" },
+                  { label: "Our Services", href: "/our-services" },
                   { label: "Our Lab", href: "/our-lab" },
-                  { label: "Use Cases", href: "/solutions" },
-                  { label: "Build Notes", href: "/blog" },
+                  { label: "Use Cases", href: "/use-cases" },
+                  { label: "Build Notes", href: "/build-notes" },
                   { label: "Contact", href: "/contact" },
                 ].map((chip) => (
                   <Link
@@ -791,7 +790,7 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
 
             <div className="mt-6 rounded-full border border-dashed border-[#C85332]/50 p-1.5">
               <Link
-                href={`/services?selected=${activeService.id}`}
+                href={`/our-services?selected=${activeService.id}`}
                 prefetch={true}
                 className="inline-flex items-center gap-2 rounded-full bg-[#C85332] px-7 py-2.5 text-sm font-semibold text-white transition-transform duration-150 hover:scale-[1.03] hover:bg-[#9E3B1E]"
               >
@@ -845,7 +844,7 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
               </h2>
             </div>
             <Link
-              href="/services"
+              href="/our-services"
               prefetch={true}
               className="group inline-flex w-fit items-center gap-2 rounded-full border border-[#E8DFD5] bg-white px-5 py-2.5 text-xs font-semibold text-[#1F1A17] transition-colors hover:border-[#C85332] hover:text-[#C85332]"
             >
@@ -1155,86 +1154,6 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
       </section>
 
       {/* ============================================================
-          6. DUAL PORTAL CARDS (OPACITY REMOVED — CRISP FULL PHOTOS!)
-          ============================================================ */}
-      <section className="border-b border-[#E8DFD5] bg-white py-24 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2">
-            <motion.div
-              initial={{ opacity: 0, y: 24, rotateY: -6 }}
-              whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              style={{ transformPerspective: 1100 }}
-              transition={{ duration: 0.55, ease: LIBREAM_EASE }}
-            >
-              <Link
-                href="/our-lab"
-                prefetch={true}
-                className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[32px] border border-[#E8DFD5] p-8 shadow-[0_22px_55px_-28px_rgba(31,26,23,0.22)] sm:p-10"
-              >
-                <img
-                  src="/images/topic-lab-workspace.jpg"
-                  alt="Libream in house cloud lab"
-                  className="absolute inset-0 h-full w-full object-cover opacity-100 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#1F1A17]/80 via-[#1F1A17]/30 to-transparent" />
-
-                <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#1F1A17] shadow-sm">
-                  <FlaskConical className="h-3.5 w-3.5 text-[#D95D39]" />
-                  <span>Our Lab • Active Build</span>
-                </div>
-
-                <div className="relative z-10 mt-auto">
-                  <h3 className="font-heading text-3xl font-extrabold text-white drop-shadow-sm">
-                    Cloud Tools Crafted Inside Libream
-                  </h3>
-                  <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#D95D39] px-5 py-2.5 text-xs font-semibold text-white transition-transform group-hover:scale-105 group-hover:bg-[#B84727]">
-                    <span>Step Inside Our Lab</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 24, rotateY: 6 }}
-              whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              style={{ transformPerspective: 1100 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: LIBREAM_EASE }}
-            >
-              <Link
-                href="/solutions"
-                prefetch={true}
-                className="group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[32px] border border-[#E8DFD5] p-8 shadow-[0_22px_55px_-28px_rgba(31,26,23,0.22)] sm:p-10"
-              >
-                <img
-                  src="/images/team-mobile.jpg"
-                  alt="Team testing client solutions"
-                  className="absolute inset-0 h-full w-full object-cover opacity-100 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#1F1A17]/80 via-[#1F1A17]/30 to-transparent" />
-
-                <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[#1F1A17] shadow-sm">
-                  <span>Use Cases • Playbooks</span>
-                </div>
-
-                <div className="relative z-10 mt-auto">
-                  <h3 className="font-heading text-3xl font-extrabold text-white drop-shadow-sm">
-                    Software &amp; Marketing Working as One
-                  </h3>
-                  <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#D95D39] px-5 py-2.5 text-xs font-semibold text-white transition-transform group-hover:scale-105 group-hover:bg-[#B84727]">
-                    <span>Explore Use Cases</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
           7. REAL BUSINESS PLAYBOOKS (ADDED CONTENT)
           ============================================================ */}
       <section className="border-b border-[#E8DFD5] bg-[#F9F6F0] py-24 sm:py-28">
@@ -1249,7 +1168,7 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
               </h2>
             </div>
             <Link
-              href="/solutions"
+              href="/use-cases"
               prefetch={true}
               className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#E8DFD5] bg-white px-5 py-2.5 text-xs font-semibold text-[#1F1A17] hover:border-[#D95D39]"
             >
@@ -1346,7 +1265,7 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
                   <ChevronRight className="h-4 w-4" />
                 </button>
                 <Link
-                  href="/blog"
+                  href="/build-notes"
                   prefetch={true}
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#E8DFD5] bg-[#F9F6F0] px-4 py-2 text-xs font-semibold text-[#1F1A17] hover:border-[#D95D39]"
                 >
@@ -1371,7 +1290,7 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
                     className="w-[320px] shrink-0 overflow-hidden rounded-[28px] border border-[#E8DFD5] bg-[#F9F6F0] shadow-sm transition-colors hover:border-[#D95D39] sm:w-[370px]"
                   >
                     <Link
-                      href={`/blog/${post.slug}`}
+                      href={`/build-notes/${post.slug}`}
                       prefetch={true}
                       className="block aspect-[16/10] overflow-hidden border-b border-[#E8DFD5]"
                     >
@@ -1393,7 +1312,7 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
                       </div>
                       <h3 className="mt-3 font-heading text-lg font-bold leading-snug text-[#1F1A17]">
                         <Link
-                          href={`/blog/${post.slug}`}
+                          href={`/build-notes/${post.slug}`}
                           prefetch={true}
                           className="hover:text-[#D95D39]"
                         >
@@ -1401,7 +1320,7 @@ export function HomeExperience({ recentBlogs }: { recentBlogs: BlogPostMeta[] })
                         </Link>
                       </h3>
                       <Link
-                        href={`/blog/${post.slug}`}
+                        href={`/build-notes/${post.slug}`}
                         prefetch={true}
                         className="group/r mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F1A17]/75 hover:text-[#1F1A17]"
                       >

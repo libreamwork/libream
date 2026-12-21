@@ -20,6 +20,9 @@ export const metadata: Metadata = {
     template: "%s | Libream",
   },
   description: SITE_META.description,
+  verification: {
+    google: "PLPLFvYVXRCksOa37HjTt5beUVt0kPN-Maxrb6dFAz0",
+  },
   icons: {
     icon: SITE_META.iconSrc,
     apple: SITE_META.iconSrc,

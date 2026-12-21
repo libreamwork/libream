@@ -4,7 +4,7 @@ description: "Paying for ads on Instagram or Google only works when your landing
 author: "Libream Team"
 date: "2026-12-03"
 category: "Design"
-coverImage: "/images/topic-landing-design.jpg"
+coverImage: "/images/uiux-designer.jpg"
 ---
 
 ## Introduction
@@ -30,4 +30,4 @@ Running ads without optimizing your landing page is like inviting guests to a sh
 
 ## Conclusion
 
-If you are running ads—or planning to start—make sure the page behind them is built to convert. See how we pair [Landing Pages & Paid Ads](/services) or [book a quick chat with Libream](/contact).
+If you are running ads—or planning to start—make sure the page behind them is built to convert. See how we pair [Landing Pages & Paid Ads](/our-services) or [book a quick chat with Libream](/contact).

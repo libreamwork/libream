@@ -4,7 +4,7 @@ description: "How setting up Meta Pixel, Google Analytics, and clear monthly ROI
 author: "Libream Team"
 date: "2026-11-28"
 category: "Analytics"
-coverImage: "/images/topic-analytics-roi.jpg"
+coverImage: "/images/campaign-analytics.jpg"
 ---
 
 ## Introduction
@@ -25,4 +25,4 @@ Business owners do not need 40-page marketing decks filled with confusing jargon
 
 ## Conclusion
 
-Clear numbers turn marketing from a guess into a steady growth engine. Learn more about our [Analytics & Lead Tracking](/services) setup or [connect with Libream](/contact) to get clear visibility on your campaigns.
+Clear numbers turn marketing from a guess into a steady growth engine. Learn more about our [Analytics & Lead Tracking](/our-services) setup or [connect with Libream](/contact) to get clear visibility on your campaigns.

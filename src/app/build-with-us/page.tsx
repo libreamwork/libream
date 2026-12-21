@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { BUILD_WITH_US_CONTENT } from "@/data/libream";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { BUILD_WITH_US_CONTENT, SITE_META } from "@/data/libream";
 import {
   PageHero,
   Reveal3D,
@@ -11,6 +11,7 @@ import {
   SpotlightCard,
   WorkplacePhotoFrame,
 } from "@/components/MotionPrimitives";
+import { submitWebsiteForm } from "@/lib/submitForm";
 
 export default function BuildWithUsPage() {
   const [fullName, setFullName] = useState("");
@@ -20,6 +21,7 @@ export default function BuildWithUsPage() {
   const [portfolioUrl, setPortfolioUrl] = useState("");
   const [linkedinUrl, setLinkedinUrl] = useState("");
   const [aboutWork, setAboutWork] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [error, setError] = useState("");
 
@@ -30,7 +32,7 @@ export default function BuildWithUsPage() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !aboutWork.trim()) {
       setError("Please enter your name, email, and a short note about your work.");
@@ -41,7 +43,24 @@ export default function BuildWithUsPage() {
       return;
     }
     setError("");
-    setSubmittedRef(`LIB-TEAM-${Math.floor(1000 + Math.random() * 9000)}`);
+    setSubmitting(true);
+    const result = await submitWebsiteForm({
+      type: "application",
+      fullName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim() || undefined,
+      interestArea,
+      portfolioUrl: portfolioUrl.trim() || undefined,
+      linkedinUrl: linkedinUrl.trim() || undefined,
+      aboutWork: aboutWork.trim(),
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setError(result.error || "Could not submit application right now. Please try again.");
+      return;
+    }
+    setSubmittedRef(result.referenceId || `LIB-TEAM-${Math.floor(1000 + Math.random() * 9000)}`);
   }
 
   const inputBase =
@@ -161,6 +180,8 @@ export default function BuildWithUsPage() {
                     Application received. Thank you, {fullName}.
                   </h3>
                   <p className="mt-1 text-sm text-slate-600">
+                    Your application has been sent to{" "}
+                    <strong className="text-slate-900">{SITE_META.email}</strong>.
                     We will review your links and reply to {email}.
                   </p>
                 </div>
@@ -313,10 +334,20 @@ export default function BuildWithUsPage() {
 
                 <button
                   type="submit"
-                  className="group inline-flex cursor-pointer items-center gap-2 rounded-full libream-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(6,182,212,0.55)]"
+                  disabled={submitting}
+                  className="group inline-flex cursor-pointer items-center gap-2 rounded-full libream-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(200,83,50,0.55)] disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <span>Submit Application</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Submitting...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Submit Application</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    </>
+                  )}
                 </button>
               </form>
             )}

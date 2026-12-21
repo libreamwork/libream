@@ -143,7 +143,7 @@ export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
                       innerClassName="bg-white flex flex-col"
                     >
                       <Link
-                        href={`/blog/${post.slug}`}
+                        href={`/build-notes/${post.slug}`}
                         className="group/img block aspect-[16/10] w-full overflow-hidden border-b border-slate-200 bg-slate-100"
                       >
                         <img
@@ -166,7 +166,7 @@ export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
 
                         <h2 className="mt-4 font-heading text-lg font-bold leading-snug text-slate-900 sm:text-[1.2rem]">
                           <Link
-                            href={`/blog/${post.slug}`}
+                            href={`/build-notes/${post.slug}`}
                             className="transition-colors hover:text-cyan-700"
                           >
                             {post.title}
@@ -190,7 +190,7 @@ export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
                           </div>
 
                           <Link
-                            href={`/blog/${post.slug}`}
+                            href={`/build-notes/${post.slug}`}
                             className="group/btn inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 transition-colors hover:text-cyan-700"
                           >
                             <span>Read</span>

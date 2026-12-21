@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, CheckCircle2, Clock, Copy, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Clock, Copy, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import {
   CONTACT_CONTENT,
   SERVICES_CONTENT,
@@ -13,6 +13,7 @@ import {
   PageHero,
   WorkplacePhotoFrame,
 } from "@/components/MotionPrimitives";
+import { submitWebsiteForm } from "@/lib/submitForm";
 
 function ContactBriefInner() {
   const searchParams = useSearchParams();
@@ -29,6 +30,7 @@ function ContactBriefInner() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [details, setDetails] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [error, setError] = useState("");
@@ -51,7 +53,7 @@ function ContactBriefInner() {
     }
   }, [searchParams]);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !details.trim()) {
       setError("Please fill in your name, email, and project details.");
@@ -62,26 +64,23 @@ function ContactBriefInner() {
       return;
     }
     setError("");
-    const refId = `LIB-REQ-${Math.floor(1000 + Math.random() * 9000)}`;
-    const subject = encodeURIComponent(
-      `Project Enquiry (${refId}): ${selectedService} — ${name.trim()}`
-    );
-    const body = encodeURIComponent(
-      [
-        `Hi Libream Team,`,
-        ``,
-        `Name: ${name.trim()}`,
-        `Email: ${email.trim()}`,
-        `Service: ${selectedService}`,
-        `Timeline: ${selectedTimeline}`,
-        `Budget: ${selectedBudget}`,
-        ``,
-        `Project Details:`,
-        `${details.trim()}`,
-      ].join("\n")
-    );
-    window.location.href = `mailto:${SITE_META.email}?subject=${subject}&body=${body}`;
-    setSubmittedRef(refId);
+    setSubmitting(true);
+    const result = await submitWebsiteForm({
+      type: "enquiry",
+      name: name.trim(),
+      email: email.trim(),
+      service: selectedService,
+      timeline: selectedTimeline,
+      budget: selectedBudget,
+      details: details.trim(),
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setError(result.error || "Could not send enquiry right now. Please try again.");
+      return;
+    }
+    setSubmittedRef(result.referenceId || `LIB-REQ-${Math.floor(1000 + Math.random() * 9000)}`);
   }
 
   async function handleCopyEmail() {
@@ -123,14 +122,14 @@ function ContactBriefInner() {
                         {submittedRef}
                       </p>
                       <h2 className="mt-1 font-heading text-2xl font-bold text-slate-900">
-                        Email draft ready. Thank you, {name}.
+                        Enquiry sent. Thank you, {name}.
                       </h2>
                       <p className="mt-2 text-sm text-slate-600">
-                        We opened your email client pre-filled for{" "}
-                        <strong className="text-slate-900">{SITE_META.email}</strong>{" "}
-                        regarding{" "}
-                        <strong className="text-slate-900">{selectedService}</strong>.
-                        If it didn&apos;t open automatically, copy our email below.
+                        Your enquiry for{" "}
+                        <strong className="text-slate-900">{selectedService}</strong>{" "}
+                        has been forwarded to{" "}
+                        <strong className="text-slate-900">{SITE_META.email}</strong>.
+                        We will reply to {email} within 24 hours.
                       </p>
                     </div>
                     <button
@@ -302,10 +301,20 @@ function ContactBriefInner() {
 
                   <button
                     type="submit"
-                    className="group inline-flex cursor-pointer items-center gap-2 rounded-full libream-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(6,182,212,0.55)]"
+                    disabled={submitting}
+                    className="group inline-flex cursor-pointer items-center gap-2 rounded-full libream-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(200,83,50,0.55)] disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    <span>Send Enquiry</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Sending Enquiry...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Send Enquiry</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}

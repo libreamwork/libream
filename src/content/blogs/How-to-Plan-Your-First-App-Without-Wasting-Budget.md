@@ -4,7 +4,7 @@ description: "A simple, practical guide to deciding what belongs in version one 
 author: "Libream Team"
 date: "2026-12-12"
 category: "Software"
-coverImage: "/images/topic-lab-workspace.jpg"
+coverImage: "/images/dev-coding.jpg"
 ---
 
 ## Introduction

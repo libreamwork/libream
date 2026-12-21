@@ -67,13 +67,35 @@ export interface LabMilestone {
 
 export interface LabTool {
   id: string;
+  href?: string;
   label: string;
+  tagline: string;
   badge: string;
+  platform: string;
   focusArea: string;
   summary: string;
+  plannedAreas: string[];
   milestones: LabMilestone[];
-  image: string;
-  imageAlt: string;
+  coverImage: string;
+  coverImageAlt: string;
+  iconImage?: string;
+  iconImageAlt?: string;
+  iconBgClass?: string;
+  waitlistPlaceholder: string;
+  waitlistButtonLabel: string;
+  waitlistConsent: string;
+  ctaLabel?: string;
+}
+
+export interface ConverterPlannedArea {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface ConverterTrustPoint {
+  title: string;
+  description: string;
 }
 
 export interface OpenArea {
@@ -106,9 +128,9 @@ export const SITE_META = {
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Our Lab", href: "/our-lab" },
-  { label: "Our Services", href: "/services" },
-  { label: "Use Cases", href: "/solutions" },
-  { label: "Build Notes", href: "/blog" },
+  { label: "Our Services", href: "/our-services" },
+  { label: "Use Cases", href: "/use-cases" },
+  { label: "Build Notes", href: "/build-notes" },
   { label: "Build With Us", href: "/build-with-us" },
 ];
 
@@ -119,7 +141,7 @@ export const HOME_CONTENT = {
     subtitle:
       "We design and build custom web apps, mobile products, AI workflows, and growth campaigns that turn ideas into measurable revenue.",
     primaryCta: { label: "Plan Your Project", href: "/contact" },
-    secondaryCta: { label: "Our Services", href: "/services" },
+    secondaryCta: { label: "Our Services", href: "/our-services" },
     videoSrc: "/media/libream-hero.mp4",
   },
   growthLoop: [
@@ -133,7 +155,7 @@ export const HOME_CONTENT = {
         "Secure logins & online payments",
         "Easy updates as you grow",
       ],
-      href: "/services",
+      href: "/our-services",
       cta: "Software Services",
     },
     {
@@ -146,7 +168,7 @@ export const HOME_CONTENT = {
         "Google Business & Maps ranking",
         "Targeted local search visibility",
       ],
-      href: "/services?group=growth",
+      href: "/our-services?group=growth",
       cta: "Growth Services",
     },
     {
@@ -159,7 +181,7 @@ export const HOME_CONTENT = {
         "Friction-free forms & call buttons",
         "Ongoing conversion improvements",
       ],
-      href: "/services?selected=landing-page-optimization",
+      href: "/our-services?selected=landing-page-optimization",
       cta: "Landing Pages",
     },
     {
@@ -172,7 +194,7 @@ export const HOME_CONTENT = {
         "Accurate lead & call attribution",
         "Simple 1-page monthly ROI reports",
       ],
-      href: "/services?selected=analytics-lead-tracking",
+      href: "/our-services?selected=analytics-lead-tracking",
       cta: "Analytics & Tracking",
     },
   ],
@@ -188,8 +210,8 @@ export const HOME_CONTENT = {
         "Weekly live preview links",
         "Hosting, domain & security handled",
       ],
-      image: "/images/team-collab.jpg",
-      imageAlt: "Libream engineers collaborating at a studio desk",
+      image: "/images/dev-coding.jpg",
+      imageAlt: "Software developer coding a custom application",
     },
     {
       id: "deck-mobile",
@@ -202,8 +224,8 @@ export const HOME_CONTENT = {
         "Smooth iOS & Android apps",
         "High-converting ad landing pages",
       ],
-      image: "/images/team-mobile.jpg",
-      imageAlt: "Designer and developer testing mobile screens together",
+      image: "/images/web-design-studio.jpg",
+      imageAlt: "Designer crafting clean website and mobile interfaces on laptop and tablet",
     },
     {
       id: "deck-growth",
@@ -216,8 +238,8 @@ export const HOME_CONTENT = {
         "Meta, Google & LinkedIn leads",
         "Simple monthly ROI reports",
       ],
-      image: "/images/team-dashboard.jpg",
-      imageAlt: "Strategist reviewing live analytics and campaign performance",
+      image: "/images/campaign-analytics.jpg",
+      imageAlt: "Strategist reviewing live campaign performance and ROI analytics dashboard",
     },
   ],
 };
@@ -246,8 +268,8 @@ export const SERVICES_CONTENT = {
         { layer: "Payments & Cloud", tools: "Stripe / Razorpay • Auto Backups" },
       ],
       typicalTimeline: "4 – 8 weeks",
-      image: "/images/team-dashboard.jpg",
-      imageAlt: "Developer building a custom web application dashboard",
+      image: "/images/dev-coding.jpg",
+      imageAlt: "Developer coding a custom web application and startup MVP",
     },
     {
       id: "internal-ops-portals",
@@ -268,8 +290,8 @@ export const SERVICES_CONTENT = {
         { layer: "Storage", tools: "Cloud Database • File Uploads" },
       ],
       typicalTimeline: "3 – 6 weeks",
-      image: "/images/team-collab.jpg",
-      imageAlt: "Two developers reviewing an internal business portal",
+      image: "/images/team-presentation.jpg",
+      imageAlt: "Team reviewing a custom business operations dashboard on screen",
     },
     {
       id: "ai-workflows-automation",
@@ -290,8 +312,8 @@ export const SERVICES_CONTENT = {
         { layer: "Reliability", tools: "Background Queues • Alerts" },
       ],
       typicalTimeline: "2 – 4 weeks",
-      image: "/images/studio-ai-pipeline.jpg",
-      imageAlt: "Studio workstation for automated software workflows",
+      image: "/images/ai-edge-workspace.jpg",
+      imageAlt: "AI workflow and intelligent automation workstation",
     },
     {
       id: "cross-platform-mobile",
@@ -334,8 +356,8 @@ export const SERVICES_CONTENT = {
         { layer: "Rollout", tools: "Zero-Downtime Staged Releases" },
       ],
       typicalTimeline: "2 – 5 weeks",
-      image: "/images/why-us.jpg",
-      imageAlt: "Minimalist studio desk focused on performance auditing",
+      image: "/images/web-design-studio.jpg",
+      imageAlt: "Designer and developer upgrading website speed and visual quality",
     },
     {
       id: "dedicated-product-squad",
@@ -356,8 +378,8 @@ export const SERVICES_CONTENT = {
         { layer: "Communication", tools: "Weekly Summaries • Direct Chat" },
       ],
       typicalTimeline: "Monthly retainer",
-      image: "/images/team-mobile.jpg",
-      imageAlt: "Designer and developer working on monthly product releases",
+      image: "/images/marketing-strategy-team.jpg",
+      imageAlt: "Dedicated product and growth team planning monthly sprints",
     },
     {
       id: "performance-marketing-paid-ads",
@@ -378,8 +400,8 @@ export const SERVICES_CONTENT = {
         { layer: "Attribution", tools: "Conversion Tracking • CRM Sync" },
       ],
       typicalTimeline: "1 week setup • Monthly",
-      image: "/images/topic-digital-marketing.jpg",
-      imageAlt: "Digital marketing team planning paid social and search campaigns",
+      image: "/images/business-analytics-team.jpg",
+      imageAlt: "Marketing strategists analyzing paid ad campaign data and growth metrics",
     },
     {
       id: "seo-local-search",
@@ -422,8 +444,8 @@ export const SERVICES_CONTENT = {
         { layer: "Lift", tools: "Conversion Rate Testing" },
       ],
       typicalTimeline: "1 – 2 weeks",
-      image: "/images/topic-landing-design.jpg",
-      imageAlt: "Designer crafting a clean high-converting landing page",
+      image: "/images/uiux-designer.jpg",
+      imageAlt: "UI/UX designer sketching wireframes and high-converting landing pages",
     },
     {
       id: "analytics-lead-tracking",
@@ -444,8 +466,8 @@ export const SERVICES_CONTENT = {
         { layer: "Reporting", tools: "Clear Monthly ROI Summary" },
       ],
       typicalTimeline: "1 week setup • Monthly",
-      image: "/images/topic-analytics-roi.jpg",
-      imageAlt: "Marketer and analyst reviewing conversion charts and ROI reports",
+      image: "/images/campaign-analytics.jpg",
+      imageAlt: "Campaign performance dashboard and lead attribution analytics",
     },
   ] as ServiceItem[],
   scopeEstimator: {
@@ -480,8 +502,8 @@ export const SOLUTIONS_CONTENT = {
         "Local Meta & Google ads with call tracking",
       ],
       recommendedService: "SEO & Local Search (Google Business)",
-      image: "/images/team-mobile.jpg",
-      imageAlt: "Team checking mobile booking experience",
+      image: "/images/marketing-strategy-team.jpg",
+      imageAlt: "Strategy team planning local search and paid lead campaigns",
     },
     {
       id: "startup-launch-engine",
@@ -496,8 +518,8 @@ export const SOLUTIONS_CONTENT = {
         "Sign-up & conversion tracking from day one",
       ],
       recommendedService: "Web Apps & Startup MVPs",
-      image: "/images/team-dashboard.jpg",
-      imageAlt: "Builder working on a clean web application dashboard",
+      image: "/images/ai-automation-engine.jpg",
+      imageAlt: "AI-assisted product architecture and analytics dashboards",
     },
     {
       id: "ops-and-lead-system",
@@ -512,8 +534,8 @@ export const SOLUTIONS_CONTENT = {
         "Monthly ROI reports tied to real sales",
       ],
       recommendedService: "Business Portals & Internal Tools",
-      image: "/images/team-collab.jpg",
-      imageAlt: "Team mapping a custom business portal",
+      image: "/images/team-presentation.jpg",
+      imageAlt: "Business team reviewing live lead and operations dashboards",
     },
   ] as SolutionPlaybook[],
 };
@@ -562,59 +584,243 @@ export const WHY_US_CONTENT = {
   craftPhotos: [
     {
       id: "why-studio-1",
-      src: "/images/why-us.jpg",
-      alt: "Clean sunlit studio desk at Libream",
+      src: "/images/client-consultation.jpg",
+      alt: "Libream sunlit studio consultation around a wooden table",
     },
     {
       id: "why-studio-2",
-      src: "/images/connect-studio.jpg",
-      alt: "Calm sunlit Libream workspace",
+      src: "/images/ai-automation-engine.jpg",
+      alt: "Intelligent software engineering and real-time analytics workflows",
     },
   ] as StudioPhoto[],
 };
 
 export const LAB_CONTENT = {
   eyebrow: "Our Lab",
-  heading: "Cloud Tools Crafted In-House",
+  heading: "Products Crafted In-House",
   subheading:
-    "Alongside client work, we are building our own simple, fast cloud tools for everyday teams.",
+    "Alongside client software and freelance work, we build our own focused desktop and cloud tools.",
   tools: [
     {
-      id: "lab-cloud-01",
-      label: "Upcoming Libream Cloud Tool — 01",
-      badge: "In Progress",
-      focusArea: "Daily Workspace",
+      id: "libream-converter",
+      href: "/our-lab/libream-converter",
+      label: "Libream Converter",
+      tagline: "Simple, fast file conversion.",
+      badge: "Coming Soon",
+      platform: "Windows First",
+      focusArea: "File Conversion Toolkit",
       summary:
-        "A fast browser workspace keeping daily notes, handoffs, and checklists in one clean place.",
+        "A file conversion toolkit we are building for Windows. Convert images, work with PDFs, format data and more, in one simple app.",
+      plannedAreas: ["Images", "PDF", "Data & Text", "QR Codes", "Archives"],
       milestones: [
         { label: "Planning", state: "done" },
-        { label: "Core Build", state: "done" },
+        { label: "Windows Build", state: "next" },
         { label: "Early Access", state: "next" },
       ],
-      image: "/images/topic-lab-workspace.jpg",
-      imageAlt: "Builder working on Libream cloud workspace tool",
+      coverImage: "/images/converter/banner-1600x520.png",
+      coverImageAlt:
+        "Libream Converter banner — Simple, fast file conversion. Coming soon.",
+      iconImage: "/images/converter/app-icon.png",
+      iconImageAlt: "Libream Converter app icon",
+      waitlistPlaceholder: "you@company.com",
+      waitlistButtonLabel: "Join Waitlist",
+      waitlistConsent:
+        "We will only email you when Libream Converter launches.",
+      ctaLabel: "Open Product Page",
     },
     {
-      id: "lab-cloud-02",
-      label: "Upcoming Libream Cloud Tool — 02",
-      badge: "In Progress",
-      focusArea: "Client & Task Clarity",
+      id: "libream-spot",
+      href: "/our-lab/libream-spot",
+      label: "Libream Spot",
+      tagline: "Application debugging & reliability intelligence.",
+      badge: "Coming Soon",
+      platform: "Cloud SaaS",
+      focusArea: "Engineering Intelligence",
       summary:
-        "A simple cloud tool for tracking recurring tasks, deliverables, and quick client sign-offs.",
+        "A cloud SaaS platform that investigates web apps automatically, correlates related browser and API failures into root-cause chains, evaluates user impact, and recommends actionable fixes.",
+      plannedAreas: [
+        "Auto Diagnostics",
+        "Failure Correlation",
+        "Root Cause Analysis",
+        "Impact Analysis",
+        "Health Scoring",
+      ],
       milestones: [
         { label: "Planning", state: "done" },
-        { label: "Core Build", state: "done" },
+        { label: "Core Build", state: "next" },
         { label: "Early Access", state: "next" },
       ],
-      image: "/images/topic-lab-tasks.jpg",
-      imageAlt: "Two builders testing Libream cloud task tracker",
+      coverImage: "/images/spot/banner.jpg",
+      coverImageAlt: "Libream Spot banner — Application debugging and reliability intelligence",
+      iconImage: "/images/spot/app-icon.png",
+      iconImageAlt: "Libream Spot app icon",
+      iconBgClass: "bg-white",
+      waitlistPlaceholder: "you@company.com",
+      waitlistButtonLabel: "Join Waitlist",
+      waitlistConsent:
+        "We will only email you when Libream Spot early access opens.",
+      ctaLabel: "Open Product Page",
     },
   ] as LabTool[],
+};
+
+export const LIBREAM_CONVERTER_CONTENT = {
+  slug: "libream-converter",
+  name: "Libream Converter",
+  oneLiner: "Simple, fast file conversion.",
+  status: "Coming Soon",
+  platform: "Windows First",
+  coverImage: "/images/converter/banner-1600x520.png",
+  coverImageAlt:
+    "Libream Converter banner — Simple, fast file conversion. Coming soon.",
+  iconImage: "/images/converter/app-icon.png",
+  iconImageAlt: "Libream Converter app icon",
+  description:
+    "Libream Converter is a file conversion toolkit we are building for Windows. Convert images, work with PDFs, format data and more, in one simple app. We are building it carefully and will share details soon. Join the waiting list to hear when it launches.",
   waitlist: {
-    title: "Join Early Access",
-    subtitle: "Leave your email for a single invite when our first tools go live.",
-    placeholder: "you@company.com",
-    buttonLabel: "Join Waitlist",
+    placeholder: "Enter your email address",
+    buttonLabel: "Join Waiting List",
+    consentLine:
+      "By joining, you agree to receive launch updates for Libream Converter. We will not share your email.",
+  },
+  plannedTools: [
+    {
+      number: "01",
+      title: "Images",
+      description:
+        "Convert and prepare everyday image files quickly without juggling multiple web tabs.",
+    },
+    {
+      number: "02",
+      title: "PDF",
+      description:
+        "Combine, split, and tidy up PDF documents with clean, straightforward controls.",
+    },
+    {
+      number: "03",
+      title: "Data & Text",
+      description:
+        "Format structured data and handle everyday text utilities in a single workspace.",
+    },
+    {
+      number: "04",
+      title: "QR Codes",
+      description:
+        "Create crisp QR codes for links, contact details, and everyday business sharing.",
+    },
+    {
+      number: "05",
+      title: "Archives",
+      description:
+        "Pack and extract common archive folders cleanly without cluttered menus.",
+    },
+  ] as ConverterPlannedArea[],
+  whyLibream: [
+    {
+      title: "Windows Comes First",
+      description:
+        "Designed from the ground up as a focused Windows desktop utility for everyday file workflows.",
+    },
+    {
+      title: "Built Carefully, Shared Honestly",
+      description:
+        "We will publish the exact list of supported formats, system requirements, and release notes only once built and tested.",
+    },
+    {
+      title: "Direct Feedback Loop",
+      description:
+        "Have a file task you deal with every week? Share feedback directly with our team as we build.",
+    },
+  ] as ConverterTrustPoint[],
+  about: {
+    eyebrow: "About Libream",
+    heading: "Practical Products & Custom Client Software",
+    body: "Libream builds SaaS products and takes on freelance and custom software work for businesses. Libream Converter is our next in-house product, currently in early development.",
+    feedbackCta: "Send Feedback",
+    servicesCta: "Explore Client Services",
+  },
+};
+
+export const LIBREAM_SPOT_CONTENT = {
+  slug: "libream-spot",
+  name: "Libream Spot",
+  oneLiner:
+    "Application Debugging, Reliability & Engineering Intelligence Platform.",
+  status: "Coming Soon",
+  platform: "Cloud SaaS",
+  coverImage: "/images/spot/banner.jpg",
+  coverImageAlt: "Libream Spot banner",
+  iconImage: "/images/spot/app-icon.png",
+  iconImageAlt: "Libream Spot app icon",
+  description:
+    "Libream Spot is a SaaS platform designed for web application diagnostics, automated debugging, failure correlation, reliability intelligence, and predictive engineering. Rather than displaying disconnected browser errors, Libream Spot investigates a target URL automatically, correlates related failures into root-cause chains, evaluates user-facing impact, and recommends actionable fixes.",
+  waitlist: {
+    placeholder: "Enter your work email",
+    buttonLabel: "Join Waiting List",
+    consentLine:
+      "By joining, you agree to receive early access and release updates for Libream Spot. We will not share your email.",
+  },
+  capabilities: [
+    {
+      number: "01",
+      title: "Automated Diagnostics",
+      description:
+        "Automatically inspect target web applications in isolated browser sessions and capture structured runtime, API, network, and performance telemetry.",
+    },
+    {
+      number: "02",
+      title: "Failure Correlation",
+      description:
+        "Group related runtime errors, HTTP failures, and broken resources into causal failure chains instead of noisy, disconnected alerts.",
+    },
+    {
+      number: "03",
+      title: "Root Cause Analysis",
+      description:
+        "Analyze collected telemetry with structured diagnostic reasoning to explain probable root causes with clear confidence levels and context.",
+    },
+    {
+      number: "04",
+      title: "User Impact Analysis",
+      description:
+        "Identify affected pages, routes, dependent API calls, and user-facing flows connected to each correlated incident.",
+    },
+    {
+      number: "05",
+      title: "Actionable Recommendations",
+      description:
+        "Receive prioritized investigation steps, probable fixes, and validation checks tied directly to observed scan findings.",
+    },
+    {
+      number: "06",
+      title: "Dynamic Health Scoring",
+      description:
+        "Track application stability dynamically using evidence-based scores across runtime reliability, API health, resources, and performance.",
+    },
+  ] as ConverterPlannedArea[],
+  principles: [
+    {
+      title: "First-Party Diagnostic Engine",
+      description:
+        "Core value is powered by proprietary diagnostic logic, isolated browser automation, and deterministic correlation—external integrations enhance rather than replace it.",
+    },
+    {
+      title: "Security & Isolation From Day One",
+      description:
+        "Hostname validation, sandboxed browser execution per scan, and strict telemetry sanitization are built into the foundation from day one.",
+    },
+    {
+      title: "Evidence Over Guesswork",
+      description:
+        "Findings are deduplicated via error fingerprinting and every root cause, health score, and recommendation stays grounded in real captured scan evidence.",
+    },
+  ] as ConverterTrustPoint[],
+  about: {
+    eyebrow: "About Libream",
+    heading: "Built In-House by Libream",
+    body: "Libream builds its own SaaS products alongside custom software and growth systems for client teams. Libream Spot is currently in active development and coming soon.",
+    feedbackCta: "Share Feedback",
+    servicesCta: "Explore Client Services",
   },
 };
 
@@ -624,9 +830,9 @@ export const BUILD_WITH_US_CONTENT = {
   subheading:
     "We are a small, focused team building client software, growth systems, and our own cloud apps.",
   photos: [
-    { id: "bwu-1", src: "/images/team-collab.jpg", alt: "Libream builders collaborating" },
-    { id: "bwu-2", src: "/images/studio-ai-pipeline.jpg", alt: "Libream studio desk" },
-    { id: "bwu-3", src: "/images/team-mobile.jpg", alt: "Design and mobile review" },
+    { id: "bwu-1", src: "/images/marketing-strategy-team.jpg", alt: "Libream product and growth strategy session" },
+    { id: "bwu-2", src: "/images/client-consultation.jpg", alt: "Libream sunlit studio workspace meeting" },
+    { id: "bwu-3", src: "/images/uiux-designer.jpg", alt: "UI/UX designer sketching clean product interfaces" },
   ] as StudioPhoto[],
   values: [
     { title: "Pride in Craft", detail: "Clean screens, fast code, and honest marketing reports." },
@@ -653,8 +859,8 @@ export const CONTACT_CONTENT = {
     "$15,000+",
     "Not sure yet",
   ] as const,
-  studioImage: "/images/connect-studio.jpg",
-  studioImageAlt: "Bright minimalist Libream workspace",
+  studioImage: "/images/client-consultation.jpg",
+  studioImageAlt: "Libream team meeting in a warm sunlit studio",
 };
 
 export const SOCIAL_LINKS = [
